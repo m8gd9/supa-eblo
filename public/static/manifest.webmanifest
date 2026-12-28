@@ -1,0 +1,17 @@
+{
+  "name": "eblo.id",
+  "short_name": "eblo.id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a1a1a",
+  "description": "eblo.id - Простая платформа для обмена файлами",
+  "icons": [
+    {
+      "src": "/static/image/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

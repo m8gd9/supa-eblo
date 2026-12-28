@@ -1,0 +1,6015 @@
+
+/* Show state: when hovered OR when class album-counter-hidden is NOT present */
+.media-container:hover .album-counter,
+.album-counter:not(.album-counter-hidden) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, 0) !important;
+}
+
+.album-wrap .album-counter,
+.media-container .album-counter {
+  left: 50% !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  z-index: 999999 !important;
+}
+
+@media (max-width: 520px) {
+  .album-counter {
+    bottom: 1rem !important;
+    padding: 0.375rem 0.65rem !important;
+  }
+}
+
+.interaction-actions::before {
+  border-radius: 0.5rem;
+  border: 1px solid #789d2a;
+  clip-path: circle(0% at var(--click-x, 50%) 50%);
+  content: "";
+  inset: -1px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.3s ease, clip-path 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+  z-index: 10;
+}
+
+.interaction-actions:active::before,
+.interaction-actions:focus-within::before {
+  clip-path: circle(120% at var(--click-x, 50%) 50%);
+  opacity: 1;
+}
+
+.interaction-actions:has(#delete-btn:active),
+.interaction-actions:has(#delete-btn:focus) {
+  --click-x: 60%;
+}
+
+.interaction-actions:has(#download-btn:active),
+.interaction-actions:has(#download-btn:focus) {
+  --click-x: 15%;
+}
+
+.interaction-actions:has(#share-btn:active),
+.interaction-actions:has(#share-btn:focus) {
+  --click-x: 40%;
+}
+
+.interaction-main {
+  align-items: center;
+  display: flex;
+  gap: 1.25rem;
+}
+
+.media-container .album-media,
+.media-container .media-image,
+.media-container .media-video,
+.media-container>img,
+.media-container>video,
+.media-container .alb-slide>img,
+.media-container .alb-slide>video {
+  border-radius: 0;
+  box-sizing: border-box;
+  height: auto !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
+
+.media-container .playerjs [aria-label*="Share"],
+.media-container .playerjs [aria-label*="Поделиться"],
+.media-container .playerjs [class*="share"],
+.media-container .playerjs [id*="share"],
+.media-container .playerjs [title*="Share"],
+.media-container .playerjs [title*="Поделиться"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.media-container button.album-btn img {
+  display: block;
+  height: var(--icon-md) !important;
+  margin: 0;
+  object-fit: contain;
+  pointer-events: none;
+  width: var(--icon-md) !important;
+}
+
+.media-container button.album-btn.left:hover {
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.media-container button.album-btn.right:hover {
+  transform: translate(50%, -50%) scale(0.9);
+}
+
+.media-container button.album-btn::before {
+  display: none;
+}
+
+.media-container img {
+  cursor: zoom-in !important;
+}
+
+.media-container video::-webkit-media-controls {
+  filter: brightness(1);
+}
+
+.media-container video::-webkit-media-controls-enclosure {
+  background-image: none !important;
+  background: transparent !important;
+}
+
+.media-container,
+.media-container .alb-slide,
+.media-container .album-track,
+.media-container .album-viewport {
+  min-height: 0;
+  min-width: 0;
+}
+
+.media-container.album-wrap .album-btn {
+  align-items: center;
+  appearance: none;
+  background: #789d2a;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  height: 3rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  z-index: 100;
+}
+
+.media-container.album-wrap .album-btn img {
+  height: var(--icon-lg);
+  object-fit: contain;
+  pointer-events: none;
+  width: var(--icon-lg);
+}
+
+.media-container.album-wrap .album-btn.left {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.media-container.album-wrap .album-btn.right {
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+@keyframes comment-target-highlight {
+  0% {
+    background: rgba(120, 157, 42, 0.32);
+  }
+
+  100% {
+    background: rgba(120, 157, 42, 0.0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  
+.preview-content {
+    max-width: 100%;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-audio-player {
+    font-size: 0.8125rem !important;
+    gap: 0.5rem !important;
+    padding: 0.625rem 0.75rem !important;
+  }
+
+  .site-audio-player .mute-btn {
+    height: 2rem !important;
+    width: 2rem !important;
+  }
+
+  .site-audio-player .mute-btn img,
+  .site-audio-player .mute-btn svg {
+    display: block !important;
+    height: var(--icon-sm) !important;
+    width: var(--icon-sm) !important;
+  }
+
+  .site-audio-player .play-btn {
+    height: 2.5rem !important;
+    width: 2.5rem !important;
+  }
+
+  .site-audio-player .play-btn img,
+  .site-audio-player .play-btn svg {
+    display: block !important;
+    height: var(--icon-sm) !important;
+    width: var(--icon-sm) !important;
+  }
+
+  .site-audio-player .player-left-controls {
+    gap: 0.625rem !important;
+  }
+
+  .site-audio-player .player-right-controls {
+    gap: 0.375rem !important;
+  }
+
+  .site-audio-player .player-title {
+    font-size: 0.8125rem !important;
+  }
+
+  .site-audio-player .time {
+    font-size: 0.75rem !important;
+    min-width: 3.125rem !important;
+  }
+
+  .site-audio-player .volume {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #post-desc {
+    font-size: 0.9375rem;
+  }
+
+  .action-btn {
+    padding: 0.375rem;
+  }
+
+  .author-avatar {
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .author-date {
+    font-size: 0.8125rem;
+  }
+
+  .author-name {
+    font-size: 1rem;
+  }
+
+  .author-telegram,
+  .author-telegram-link {
+    font-size: 0.8125rem;
+  }
+
+  .comment-author-avatar {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+
+  .comment-author-name,
+  .comment-text {
+    font-size: 0.875rem;
+  }
+
+  .comment-avatar-col {
+    flex-shrink: 0;
+    margin-right: 0.25rem;
+  }
+
+  .comment-avatar-sm {
+    height: 2rem;
+    width: 2rem;
+  }
+
+  .comment-form {
+    gap: 0.5rem;
+  }
+
+  .comment-input {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .comment-score {
+    font-size: 0.8125rem;
+  }
+
+  .comment-submit-btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .comments-section {
+    padding: 0;
+  }
+
+  .comments-sort-btn {
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .comments-title {
+    font-size: 1.125rem;
+  }
+
+  .interaction-actions {
+    gap: 0;
+    height: 2rem;
+    padding: 0;
+  }
+
+  .interaction-actions .action-btn {
+    font-size: 0.875rem;
+    height: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .interaction-main {
+    gap: 0.75rem;
+  }
+
+  .post-card {
+    border-radius: 0.625rem;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .preview-content {
+    gap: 0.75rem;
+    padding: 0.375rem;
+  }
+
+  .private-badge {
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .reply-cancel-btn,
+  .reply-submit-btn {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .reply-input {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .stat-value,
+  .stat-value-muted {
+    font-size: 0.875rem;
+  }
+
+  .vote-btn {
+    height: 100%;
+    padding: 0;
+    width: auto;
+  }
+
+  .vote-btn img {
+    height: var(--icon-sm);
+    width: var(--icon-sm);
+  }
+
+  .vote-group {
+    border-radius: 0.5rem;
+    height: 2rem;
+    width: 6.5rem;
+  }
+
+  .vote-score {
+    font-size: 0.9375rem;
+    padding: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  #page-wrap {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .album-audio.site-audio-player {
+    gap: 0.5rem !important;
+    margin: 0.5rem !important;
+    max-width: 100% !important;
+    padding: 0.625rem 0.875rem !important;
+    width: 100% !important;
+  }
+
+  .album-audio.site-audio-player .mute-btn {
+    height: 2rem !important;
+    width: 2rem !important;
+  }
+
+  .album-audio.site-audio-player .play-btn {
+    height: 2.5rem !important;
+    width: 2.5rem !important;
+  }
+
+  .album-audio.site-audio-player .player-controls {
+    gap: 0.625rem !important;
+  }
+
+  .album-audio.site-audio-player .player-title {
+    font-size: 0.8125rem;
+  }
+
+  .album-wrap .album-counter,
+  .media-container .album-counter {
+    z-index: 999999;
+  }
+
+  .centered-form {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .media-container {
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    height: auto;
+    left: 0;
+    margin: 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+    right: 0;
+    width: 100%;
+  }
+
+  .media-container .alb-slide {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .media-container .album-media,
+  .media-container .album-media img,
+  .media-container .album-media video,
+  .media-container img,
+  .media-container video {
+    box-sizing: border-box;
+    height: 100% !important;
+    max-height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .media-container .album-media.playerjs {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .media-container .album-track {
+    align-items: stretch !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: 100% !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .media-container .album-viewport {
+    box-sizing: border-box;
+    padding: 0;
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .media-container button.album-btn {
+    align-items: center;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.45);
+    border: 0.0625rem solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    width: 2.75rem;
+    z-index: 50000;
+  }
+
+  .media-container button.album-btn img {
+    height: var(--icon-md);
+    width: var(--icon-md);
+  }
+
+  .media-container button.album-btn.left {
+    left: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .media-container button.album-btn.left:hover {
+    transform: translateY(-50%) scale(0.9);
+  }
+
+  .media-container button.album-btn.right {
+    right: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .media-container button.album-btn.right:hover {
+    transform: translateY(-50%) scale(0.9);
+  }
+
+  .media-container,
+  .media-container * {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .media-container.album-wrap {
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .media-container.album-wrap .album-btn {
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .media-container.album-wrap .album-btn img {
+    height: var(--icon-md);
+    width: var(--icon-md);
+  }
+
+  .media-container.album-wrap .album-btn.left {
+    left: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .media-container.album-wrap .album-btn.left:hover {
+    transform: translateY(-50%) scale(0.9);
+  }
+
+  .media-container.album-wrap .album-btn.right {
+    right: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .media-container.album-wrap .album-btn.right:hover {
+    transform: translateY(-50%) scale(0.9);
+  }
+
+  .media-container.album-wrap .album-counter {
+    z-index: 999999;
+  }
+
+  .preview-page #alb-track,
+  .preview-page #alb-viewport,
+  .preview-page .alb-slide,
+  .preview-page .album-track,
+  .preview-page .album-viewport {
+    box-sizing: border-box;
+    margin: 0;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .preview-page #alb-track,
+  .preview-page .album-track {
+    align-items: stretch !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: 100% !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .preview-page #alb-viewport,
+  .preview-page .album-viewport {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .preview-page #alb-viewport,
+  .preview-page .album-viewport,
+  .preview-page .media-container {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .preview-page .alb-slide {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .preview-page .alb-slide .file-block,
+  .preview-page .alb-slide audio,
+  .preview-page .alb-slide>* {
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+  }
+
+  .preview-page .alb-slide img,
+  .preview-page .alb-slide video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .preview-page .alb-slide [style*="calc(100vw"] {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .preview-page .alb-slide>* {
+    align-self: center !important;
+    box-sizing: border-box !important;
+    margin: auto !important;
+    max-width: 100% !important;
+  }
+
+  .preview-page .album-audio,
+  .preview-page .site-audio-player {
+    align-self: center !important;
+    margin: 0 auto !important;
+  }
+
+  .preview-page .album-media,
+  .preview-page .media-image,
+  .preview-page .media-video {
+    align-self: center !important;
+    display: block !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    max-height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    width: 100% !important;
+  }
+
+  .preview-page .album-media.playerjs {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .preview-page .album-track {
+    align-items: stretch !important;
+    gap: 0 !important;
+  }
+
+  .preview-page .file-block {
+    align-items: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 16px !important;
+    text-align: center !important;
+  }
+
+  .preview-page .media-container {
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+
+  .preview-page .media-container [style*="100vw"] {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .preview-page .media-container button.album-btn {
+    flex-shrink: 0 !important;
+    height: 2.5rem !important;
+    max-width: none !important;
+    min-width: 2.5rem !important;
+    width: 2.5rem !important;
+  }
+
+  .preview-page .media-container button.album-btn img {
+    height: 1rem !important;
+    max-width: none !important;
+    width: 1rem !important;
+  }
+
+  .preview-page .media-container,
+  .preview-page .media-container * {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .site-audio-player {
+    background: var(--surface, #262626) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    font-size: 14px !important;
+    gap: 10px !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    padding: 12px 16px !important;
+  }
+
+  .site-audio-player .mute-btn {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 6px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    height: 36px !important;
+    width: 36px !important;
+  }
+
+  .site-audio-player .mute-btn img,
+  .site-audio-player .mute-btn svg {
+    display: block !important;
+    height: var(--icon-sm) !important;
+    width: var(--icon-sm) !important;
+  }
+
+  .site-audio-player .play-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    flex-shrink: 0 !important;
+    height: 44px !important;
+    width: 44px !important;
+  }
+
+  .site-audio-player .play-btn img,
+  .site-audio-player .play-btn svg {
+    display: block !important;
+    height: var(--icon-md) !important;
+    width: var(--icon-md) !important;
+  }
+
+  .site-audio-player .player-controls {
+    align-items: center !important;
+    display: flex !important;
+    gap: 12px !important;
+    grid-column: unset !important;
+    grid-row: unset !important;
+    width: 100% !important;
+  }
+
+  .site-audio-player .player-left-controls {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .site-audio-player .player-right-controls {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+  }
+
+  .site-audio-player .player-title {
+    color: #fff;
+    flex: 1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-audio-player .progress-time,
+  .site-audio-player .progress-wrap-bottom .progress-time {
+    display: none;
+  }
+
+  .site-audio-player .progress-wrap-bottom {
+    display: block;
+    margin-top: 0.5rem;
+    order: 2;
+    width: 100%;
+  }
+
+  .site-audio-player .progress-wrap-bottom .progress {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 0.25rem;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: block;
+    height: 0.5rem;
+    overflow: visible;
+    position: relative;
+    width: 100%;
+  }
+
+  .site-audio-player .progress-wrap-bottom .progress .fill {
+    background: var(--brand, #789d2a);
+    border-radius: 0.25rem;
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    left: 0;
+    max-width: 100%;
+    position: absolute;
+    top: 0;
+    transition: width 0.1s ease;
+    width: 0%;
+  }
+
+  .site-audio-player .volume {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0.125rem;
+    height: 0.25rem;
+    width: 3.125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #author-block {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  #post-desc {
+    font-size: 1rem;
+  }
+
+  .action-btn {
+    padding: 0.5rem;
+  }
+
+  .action-btn .action-icon {
+    height: var(--icon-md);
+    width: var(--icon-md);
+  }
+
+  .action-btn span {
+    display: none;
+  }
+
+  .author-avatar {
+    height: 3rem;
+    width: 3rem;
+  }
+
+  .author-date {
+    font-size: 0.875rem;
+  }
+
+  .author-name {
+    font-size: 1.0625rem;
+  }
+
+  .author-right {
+    align-self: flex-start;
+  }
+
+  .comment-item {
+    gap: 0.375rem;
+  }
+
+  .comment-replies {
+    padding-left: 0.375rem;
+  }
+
+  .comment-submit-btn {
+    align-self: flex-end;
+  }
+
+  .comments-section {
+    padding: 0;
+  }
+
+  .comments-title {
+    font-size: 1.25rem;
+  }
+
+  .interaction-actions {
+    gap: 0;
+    height: 2rem;
+    padding: 0;
+  }
+
+  .interaction-actions .action-btn {
+    font-size: 0.875rem;
+    height: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .interaction-main {
+    gap: 1rem;
+  }
+
+  .media-container {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    height: auto;
+    width: 100%;
+  }
+
+  .post-card {
+    border-radius: 0.75rem;
+    gap: 0.875rem;
+    padding: 1.5rem;
+  }
+
+  .preview-content {
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  #media-container {
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    display: flex;
+    height: auto;
+    justify-content: center;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center;
+    width: 100%;
+  }
+
+  #page-wrap {
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24px;
+    padding-left: max(16px, env(safe-area-inset-left)) !important;
+    padding-right: max(16px, env(safe-area-inset-right)) !important;
+  }
+
+  #page-wrap,
+  .centered-form,
+  .preview-page {
+    overflow-x: hidden;
+  }
+
+  #post-desc,
+  #post-title {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+    width: 100% !important;
+    word-break: break-word !important;
+    word-wrap: break-word !important;
+  }
+
+  #preview-audio,
+  #preview-image,
+  #preview-video {
+    display: block;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100%;
+  }
+
+  .media-container {
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    height: auto;
+    max-width: 100%;
+    overflow: hidden;
+    padding-left: 0;
+    padding-right: 0;
+    width: 100%;
+  }
+
+  .media-container .alb-slide {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .media-container .album-media,
+  .media-container .media-image,
+  .media-container .media-video {
+    box-sizing: border-box;
+    height: 100% !important;
+    max-height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .media-container .album-track {
+    align-items: stretch !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: 100% !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .media-container .album-viewport {
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .media-container button.album-btn.left {
+    left: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .media-container button.album-btn.left:hover {
+    transform: translateY(-50%) scale(0.9);
+  }
+
+  .media-container button.album-btn.right {
+    right: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .media-container button.album-btn.right:hover {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+@media (min-width: 600px) {
+  .site-audio-player .volume {
+    height: 0.5rem;
+    width: 5rem;
+  }
+}
+
+@media (min-width: 901px) {
+
+  #alb-viewport img,
+  #alb-viewport video {
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  #preview-image,
+  #preview-video {
+    height: 100% !important;
+    object-fit: contain;
+    width: 100% !important;
+  }
+}
+
+#author-block {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#page-wrap {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 73rem;
+  min-width: 0;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  width: 100%;
+}
+
+#post-desc {
+  box-sizing: border-box;
+  color: #aaa;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  min-width: 0;
+  overflow-wrap: break-word;
+  white-space: normal;
+  width: 100%;
+  word-break: break-word;
+  word-wrap: break-word;
+}
+
+/* URL links that makeLinksClickable() injects into the description.
+   Scoped away from .hashtag: hashtags are now real <a> elements in this same
+   container, and `#post-desc a` is (1,0,1) — an id beats any number of
+   classes, so without the :not() this silently re-underlined the chips and
+   repainted them #4caf50 instead of --brand. The :not() keeps URL styling
+   byte-for-byte identical while making the rule stop matching chips.
+   Fixing it here (rather than escalating .hashtag with !important or a
+   competing id selector) keeps a single owner for each element's styling. */
+#post-desc a:not(.hashtag) {
+  color: #4caf50;
+  cursor: pointer !important;
+  text-decoration: underline;
+}
+
+#post-desc a:not(.hashtag):hover {
+  color: #66bb6a;
+}
+
+#post-desc[contenteditable="false"],
+#post-title[contenteditable="false"] {
+  cursor: default !important;
+}
+
+#post-desc[contenteditable="true"],
+#post-title[contenteditable="true"] {
+  cursor: text !important;
+}
+
+#post-title {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: break-word;
+  white-space: normal;
+  width: 100%;
+  word-break: break-word;
+  word-wrap: break-word;
+}
+
+.action-btn {
+  align-items: center;
+  background: var(--surface, #262626);
+  border-radius: var(--radius, 0.375rem);
+  color: var(--ink-2, #989898);
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  gap: 0.625rem;
+  padding: 0.625rem 1.125rem;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.action-btn .action-icon {
+  filter: none;
+  height: var(--icon-md);
+  width: var(--icon-md);
+}
+
+.action-btn:hover {
+  background: #2e2e2e;
+  border-color: #555;
+  color: #ddd;
+}
+
+.album-audio.site-audio-player {
+  margin: 0 auto;
+  max-width: 32.5rem;
+}
+
+.album-counter {
+  background: rgba(18, 18, 18, 0.75) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border-radius: 2rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  bottom: 0.67rem !important;
+  display: flex !important;
+  gap: 0.5rem !important;
+  justify-content: center !important;
+  left: 50% !important;
+  padding: 0.5rem 0.85rem !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  z-index: 999999 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translate(-50%, 15px) !important;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s !important;
+  align-items: center;
+}
+
+.media-container.controls-visible .album-counter {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.album-dot {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  height: 0.5rem !important;
+  pointer-events: auto !important;
+  transition: background 0.25s ease, transform 0.25s ease !important;
+  width: 0.5rem !important;
+}
+
+.album-dot.active {
+  background: #789d2a !important;
+  transform: scale(1.25) !important;
+  height: 10px;
+  width: 10px;
+}
+
+.author-avatar {
+  background: #1b1b1b;
+  border-radius: 50%;
+  height: 3.5rem;
+  object-fit: cover;
+  width: 3.5rem;
+}
+
+.author-avatar,
+.author-link {
+  flex-shrink: 0;
+}
+
+.author-date {
+  color: #666;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  justify-content: center;
+}
+
+.author-left {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.author-link {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.author-link:focus,
+.author-link:hover {
+  color: #7cc8ff;
+}
+
+.author-name {
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.author-name-row {
+  align-items: center;
+  display: flex;
+  gap: 0.625rem;
+}
+
+.author-name:hover {
+  color: #e6e6e6;
+}
+
+.author-right {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.author-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.author-action-btn {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 0.5rem;
+  color: var(--fg-dim, #888);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.4rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.author-action-btn:hover {
+  background: var(--surface, rgba(255, 255, 255, 0.06));
+  color: var(--fg, #fff);
+}
+
+.author-action-danger:hover {
+  color: #ff6b6b;
+}
+
+.author-telegram {
+  align-items: center;
+  display: flex;
+  font-size: 0.875rem;
+  gap: 0.25rem;
+}
+
+.author-telegram-icon {
+  display: block;
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.author-telegram-link {
+  align-items: center;
+  color: #789d2a;
+  display: inline-flex;
+  font-size: 0.875rem;
+  gap: 0.25rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.author-telegram-link:hover {
+  color: #8fb032;
+}
+
+.btn-arrow {
+  display: block;
+}
+
+.btn-arrow.arrow-down {
+  transform: rotate(180deg);
+}
+
+.btn-arrow.arrow-left {
+  transform: rotate(-90deg);
+}
+
+.btn-arrow.arrow-right {
+  transform: rotate(90deg);
+}
+
+.btn-arrow.arrow-up {
+  transform: rotate(0deg);
+}
+
+.comment-action-btn,
+.comment-vote-btn {
+  align-items: center !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-right: 1px solid #333 !important;
+  border: none !important;
+  box-sizing: border-box !important;
+  color: #888 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  font-family: inherit !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  gap: 0 !important;
+  height: 100% !important;
+  justify-content: center !important;
+  padding: 0 0.625rem !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.comment-score {
+  cursor: default !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  padding: 0 0.4rem !important;
+}
+
+.comment-vote-btn {
+  padding: 0 0.4rem !important;
+}
+
+.comment-action-btn:hover,
+.comment-vote-btn:hover {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+.comment-actions {
+  align-items: stretch;
+  background: transparent;
+  border: none;
+  display: flex;
+  gap: 0;
+  height: 2rem;
+  margin-top: 0.25rem;
+}
+
+.comment-actions .comment-score.score-down {
+  color: #d4183d;
+}
+
+.comment-actions .comment-score.score-up {
+  color: #789d2a;
+}
+
+.comment-author-avatar {
+  border-radius: 50%;
+  height: 2.5rem;
+  object-fit: cover;
+  width: 2.5rem;
+}
+
+.comment-author-badge {
+  color: var(--brand, #789d2a) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.comment-author-name {
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.comment-author-name:hover {
+  color: #e6e6e6;
+}
+
+.comment-avatar-col {
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+}
+
+.comment-avatar-sm {
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 2.5rem;
+  margin-top: 0.125rem;
+  object-fit: cover;
+  width: 2.5rem;
+}
+
+.comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-cancel-btn {
+  background: none;
+  border-radius: 2rem;
+  border: none;
+  color: #eee;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.comment-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.comment-emote-btn {
+  align-items: center;
+  background: none;
+  border-radius: 50%;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.comment-emote-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.comment-form {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.comment-form-actions {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.comment-form-buttons {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.comment-form-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 0;
+}
+
+.comment-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #555;
+  border-radius: 0;
+  box-sizing: border-box;
+  color: #fff;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.25rem;
+  min-height: 1.625rem;
+  outline: none;
+  padding: 0 0 0.375rem 0;
+  resize: none;
+  transition: border-bottom-color 0.2s ease;
+}
+
+.comment-input::placeholder {
+  color: #666;
+}
+
+.comment-input:focus {
+  border-bottom-color: #789d2a;
+  border-bottom-width: 2px;
+  margin-bottom: -1px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.75rem 0;
+}
+
+.comment-item+.comment-item {
+  border-top: none !important;
+}
+
+.comment-item.target-highlight {
+  animation: comment-target-highlight 2.2s ease;
+  background: rgba(120, 157, 42, 0.18);
+  border-radius: 0.625rem;
+  scroll-margin-top: 7rem;
+}
+
+.comment-login-prompt {
+  color: #888;
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.comment-meta {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.comment-more-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #789d2a;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  font: inherit;
+  margin: 0 0 0.5rem 0;
+  padding: 0;
+}
+
+.comment-more-btn:hover {
+  text-decoration: underline;
+}
+
+.comment-pinned-badge {
+  align-items: center;
+  background: rgba(120, 157, 42, 0.12);
+  border-radius: 999px;
+  border: 1px solid rgba(120, 157, 42, 0.35);
+  color: #9dc24b;
+  display: inline-flex;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  gap: 0.25rem;
+  line-height: 1;
+  padding: 0.125rem 0.375rem;
+}
+
+.comment-replies {
+  border-left: 2px solid #333;
+  margin-top: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.comment-replies .comment-item {
+  border-top: none;
+  padding: 0.5rem 0;
+}
+
+.comment-replies .comment-item+.comment-item {
+  border-top: none;
+}
+
+.comment-replies-max-depth {
+  border-left: none;
+  padding-left: 0.5rem;
+}
+
+.comment-submit-btn {
+  align-items: center;
+  background: #789d2a;
+  border-radius: 2rem;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-left: auto;
+  padding: 0.625rem 1.5rem;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.comment-submit-btn:disabled {
+  background: #333;
+  color: #777;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.comment-submit-btn:hover:not(:disabled) {
+  background: #8fb032;
+}
+
+.comment-text {
+  color: #ccc;
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  margin-top: 0.75rem;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.comment-text.deleted {
+  color: #666;
+  font-style: italic;
+}
+
+.comment-text.is-clamped {
+  overflow: hidden;
+}
+
+.comment-time {
+  color: #666;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.comment-time:hover {
+  color: #999;
+}
+
+.comment-link {
+  color: var(--brand, #789d2a);
+  text-decoration: none;
+  word-break: break-all;
+  transition: opacity 0.15s ease;
+}
+
+.comment-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.comment-vote-btn img,
+.comment-vote-btn svg {
+  display: block !important;
+  height: var(--icon-md) !important;
+  width: var(--icon-md) !important;
+}
+
+.comment-vote-btn.vote-down.active {
+  color: #d4183d !important;
+}
+
+.comment-vote-btn.vote-up.active {
+  color: #789d2a !important;
+}
+
+.comment-vote-col-row {
+  align-items: stretch !important;
+  display: flex !important;
+  gap: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Zero-comment placeholder. comments.js owns its lifecycle and re-creates it on
+   every empty render, matching on this exact class name — do not rename.
+   It stays hidden on the standalone page, byte-for-byte as before: the
+   placeholder is part of the modal redesign and the standalone page must gain
+   nothing new. The visible treatment is scoped to the embed, below — CSS, not
+   just the template gate, because comments.js injects this node on BOTH
+   surfaces and a template-only gate would let it appear on /{code} the moment
+   the first render runs. */
+.comments-empty {
+  display: none;
+}
+
+body.is-embed .comments-empty {
+  color: var(--ink-3);
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 1.25rem 0.25rem;
+  text-align: center;
+}
+
+.comments-header {
+  align-items: center;
+  display: flex;
+  gap: 1.3rem;
+  justify-content: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.comments-section {
+  background: none;
+  border: none;
+  box-sizing: border-box;
+  padding: 0;
+  width: 100%;
+}
+
+.comments-sort-btn {
+  align-items: center;
+  background: transparent !important;
+  border: none !important;
+  color: #ccc;
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  gap: 0.375rem;
+  padding: 0.25rem;
+  transition: color 0.15s ease;
+}
+
+.comments-sort-btn svg {
+  max-width: 100%;
+}
+
+.comments-sort-btn:hover {
+  background: none;
+  color: #fff;
+  opacity: 0.85;
+}
+
+.comments-sort-menu {
+  background: #1a1a1a;
+  border-radius: 0.5rem;
+  border: 1px solid #333;
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  width: 14rem;
+  z-index: 20;
+}
+
+.comments-sort-wrap {
+  position: relative;
+  z-index: 30;
+}
+
+.comments-title {
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ── Censored / on-moderation overlay ──────────────────────────────────────
+   The DOM is built by preview.js ensureOverlay():
+
+     .content-warning > .cw-fill
+                      > .cw-box > .cw-title
+                                > .cw-sub
+
+   .cw-title / .cw-sub text is author-supplied via data-censor-title /
+   data-censor-sub on #media-container (that is how the "on moderation" state
+   is rendered), so nothing here may assume a fixed string or a fixed length.
+
+   ONE declaration per selector. The three `!important` flags that used to sit
+   on .cw-box's background / border / padding existed only to out-shout a
+   SECOND, byte-identical `.cw-box` rule that had been pasted twice into the
+   @media (max-width: 480px) block. That rule set `padding: 1.125rem 1.25rem`,
+   the !important beat it at every width, and the net result was a panel with
+   no surface, no border and no padding — the bare floating label the overlay
+   actually shipped as. The dead copies are gone, so nothing competes any more
+   and the flags could go with them.
+
+   Everything in this section still computes exactly what /{code} has always
+   computed: the standalone page is deliberately untouched. The modal redesign
+   is scoped to body.is-embed further down and wins on specificity alone — no
+   overrides layered back on top. */
+.content-warning {
+  align-items: center;
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.8) 100%), rgba(0, 0, 0, 0.5);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1.25rem;
+  position: absolute;
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
+
+/* Inert on the standalone page — display: none makes every other declaration
+   here dead weight. Do NOT delete the element or this rule: body.is-embed
+   revives .cw-fill as the modal's scrim (see below), so it is load-bearing
+   there. */
+.content-warning .cw-fill {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 1.125rem;
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+  display: none;
+}
+
+.content-warning.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cw-box {
+  align-items: center;
+  animation: fadeIn 0.35s ease;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: transparent;
+  border: none;
+  border-radius: 1rem;
+  box-sizing: border-box;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  justify-content: center;
+  max-width: 90%;
+  padding: 0;
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.cw-title {
+  letter-spacing: 0.0625rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.cw-sub {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  text-align: center;
+}
+
+/* ── Censored / on-moderation overlay — modal only ─────────────────────────
+   Scoped to body.is-embed. `/{code}` keeps the look it shipped with.
+
+   Two separate faults made the modal overlay unreadable, and both are removed
+   at the source rather than covered over:
+
+   1. `.media-container .blurred` already applies filter: blur(28px) to the
+      media. `.content-warning` then stacked backdrop-filter: blur(28px) on top
+      of that result and laid a radial gradient over both — ~56px of compounded
+      blur plus a dark vignette, which is the brown mud the frame turned into.
+      The embed drops the backdrop-filter entirely. The media keeps its own
+      blur and stays legible AS a blurred image, which is the point: you can
+      tell something is behind the panel.
+
+   2. `.cw-box` painted nothing at all, so the text sat bare on that mud with
+      the subtitle at 40% white. Here it is a real panel — --surface, a 1px
+      --line-strong hairline, --radius-lg — so contrast no longer depends on
+      whether the censored photo happens to be dark.
+
+   `.cw-fill` is the element preview.js has always emitted for exactly this
+   job; it was display: none and completely inert. It is the scrim now. Tinting
+   it with an opacity layer rather than color-mix() keeps the colour tokenised
+   without needing an @supports ladder — a bare
+   `color-mix(in srgb, var(--surface-ground) …)` goes invalid-at-computed-value
+   on an engine without color-mix and falls back to transparent, not to a
+   preceding declaration. */
+body.is-embed .content-warning {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: none;
+  /* The parent is the containing block; inheriting its radius keeps the scrim's
+     corners on that box's corners. The parent is always #media-container — one
+     panel per post, single media and album alike (preview.js ensureOverlay) —
+     which is `position: relative`, so `inset: 0` above makes this box exactly the
+     media box. The `overflow: hidden` below is what does the clipping: the
+     container itself is only a clip for single media, since
+     `.media-container.album-wrap` sets `overflow: visible`. */
+  border-radius: inherit;
+  /* Last-resort containment so the panel can never paint outside the media
+     box whatever the stage geometry. The height steps at the bottom of this
+     section do the actual graceful shrinking, so this should never clip. */
+  overflow: hidden;
+  padding: clamp(0.75rem, 5%, 1.5rem);
+}
+
+/* 0.68 is measured, not picked. Sampling the media field either side of the
+   panel at 1440x900 over the bright NSFW fixture: 0.6 -> mean rgb(99,72,36),
+   0.68 -> rgb(86,65,35), 0.74 -> rgb(76,58,34), 0.8 -> rgb(66,53,34). Past
+   ~0.7 the field's luminance converges on the panel's own #262626 and the
+   panel:field contrast actually FALLS (1.79:1 at 0.6, 1.27:1 at 0.8), so a
+   heavier scrim buys nothing and only hides more of the media. 0.68 keeps the
+   frame composed while the blur is still plainly an image. None of this
+   affects legibility: .cw-box is opaque, so text contrast is the same over any
+   media — measured rgb(38,38,38) behind the text over an orange photo, a
+   purple photo and a mid-grey album alike. */
+body.is-embed .content-warning .cw-fill {
+  background: var(--surface-ground);
+  border-radius: inherit;
+  display: block;
+  opacity: 0.68;
+}
+
+body.is-embed .cw-box {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  gap: 0.375rem;
+  /* Measured: with a ~90-character data-censor-title in a 242x136 stage the
+     panel grew to 280px and hung 72px out of the media box top and bottom.
+     Author text is unbounded, so the panel needs a ceiling it cannot argue
+     with: max-height pins it to the padded overlay and overflow keeps the
+     border and the radius intact while the line-clamps below give up lines
+     instead. min() does the same job on the horizontal axis. */
+  max-height: 100%;
+  max-width: min(24rem, 100%);
+  overflow: hidden;
+  padding: 1.5rem 1.75rem;
+  transition: border-color 0.18s ease;
+}
+
+/* The project's own censor glyph, masked so it takes a token colour — the same
+   asset and the same mask mechanism as .nsfw-toggle-icon in feed.css, so the
+   overlay and the feed's NSFW control cannot drift apart. Purely decorative:
+   it carries no text, so it never duplicates .cw-title (which is author-supplied
+   via data-censor-title and must stay the only source of the wording). */
+body.is-embed .cw-box::before {
+  background-color: var(--brand);
+  content: "";
+  display: block;
+  flex: none;
+  height: var(--icon-2xl);
+  margin-bottom: 0.5rem;
+  -webkit-mask-image: url('/static/image/censor-icon.svg');
+  mask-image: url('/static/image/censor-icon.svg');
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: background-color 0.18s ease;
+  width: var(--icon-2xl);
+}
+
+/* Both strings come from data-censor-title / data-censor-sub and have no length
+   limit anywhere in the stack, so both are line-clamped. The counts sit well
+   above what actually ships — «Контент скрыт цензурой» and «Пост на модерации»
+   are one line each — so a real post is never truncated; the clamp only stops a
+   pathological string from inflating the panel. Verified by toggling it off
+   inline on a 200-character title at 1440x900: clamped 83px / unclamped 193px,
+   panel 204px / 315px.
+
+   `display: -webkit-box` + `-webkit-box-orient` are load-bearing, NOT the
+   usual cargo cult, and must not be "cleaned up". These are flex items, so
+   getComputedStyle reports their display as `flow-root` and the -webkit-box
+   looks blockified away — it is not. Removing the two declarations on that
+   evidence was tried and measured: the clamp stopped working entirely (title
+   193px instead of 83px, panel 315px instead of 204px). `overflow: hidden` is
+   what lets the clamp cut. Where no clamp implementation exists at all,
+   .cw-box's max-height + overflow still contains the panel on its own. */
+body.is-embed .cw-title {
+  color: var(--ink);
+  display: -webkit-box;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  line-height: 1.15;
+  /* .cw-box uses gap; the global margin would double the spacing. */
+  margin-bottom: 0;
+  /* Lets the title be the item that gives way when the panel hits max-height,
+     so the subtitle — which is the "this is clickable" cue — survives. */
+  min-height: 0;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* A single long unbroken token must wrap rather than push the panel past
+     its max-width. */
+  overflow-wrap: anywhere;
+}
+
+/* --ink-2, not --ink-3: measured 3.94:1 against .cw-box's --surface fill, which
+   is below the 4.5:1 AA floor this 15px text has to clear. --ink-2 measures
+   5.24:1 on the same fill. The hover rule below already moved to --ink-2, so
+   this only makes the resting state match the state it was promising. */
+body.is-embed .cw-sub {
+  color: var(--ink-2);
+  display: -webkit-box;
+  flex: none;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  /* The global rule lowercases; data-censor-sub is author-supplied, so its
+     casing is preserved here. */
+  text-transform: none;
+  transition: color 0.18s ease;
+}
+
+/* Clickability. The overlay already has cursor: pointer and a click handler;
+   these give it a visible response. :focus-visible is here because the overlay
+   is a click target with no keyboard equivalent yet — the day it grows a
+   tabindex or becomes a <button>, the focus ring is already correct. */
+body.is-embed .content-warning:hover .cw-box,
+body.is-embed .content-warning:focus-visible .cw-box {
+  border-color: var(--brand);
+}
+
+/* --ink, because the resting state is now --ink-2 (see above) and a hover that
+   lands on the colour it started from is not a hover. */
+body.is-embed .content-warning:hover .cw-sub,
+body.is-embed .content-warning:focus-visible .cw-sub {
+  color: var(--ink);
+}
+
+body.is-embed .content-warning:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+/* Short stages. Inside the embed, `height` in a media query is the iframe's
+   viewport height, which is NOT the stage height — measured, the two are equal
+   at 1920x1080 (878/878) and 1440x900 (862/862) but not at 1100x700
+   (frame 670, stage 348) or 1280x420 (frame 401, stage 208). What does hold at
+   every size measured is stage <= frame, so this is a one-way proxy: it can
+   only fire when the stage is genuinely short, never on a tall one. That is
+   the safe direction. The case it under-serves — a short stage inside a tall
+   frame — was measured down to a 348px stage, where the full-size panel still
+   had 99px of slack, and .cw-box's max-height covers whatever is left.
+
+   Width gets no media query at all: the info column takes part of the frame
+   width, so frame width is not even a one-way proxy for stage width. That axis
+   is handled by max-width: min(24rem, 100%) and % padding, which are measured
+   against the real container. */
+@media (max-height: 420px) {
+  body.is-embed .cw-box {
+    padding: 0.875rem 1.125rem;
+  }
+
+  body.is-embed .cw-box::before {
+    height: var(--icon-lg);
+    margin-bottom: 0.25rem;
+    width: var(--icon-lg);
+  }
+
+  body.is-embed .cw-title {
+    font-size: 1.25rem;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  body.is-embed .cw-sub {
+    font-size: 0.875rem;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+}
+
+@media (max-height: 260px) {
+  body.is-embed .content-warning {
+    padding: 0.5rem;
+  }
+
+  body.is-embed .cw-box {
+    padding: 0.625rem 0.875rem;
+  }
+
+  body.is-embed .cw-box::before {
+    display: none;
+  }
+
+  body.is-embed .cw-title {
+    font-size: 1.0625rem;
+  }
+
+  body.is-embed .cw-sub {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  /* Kills the inherited fadeIn on .cw-box and the inherited opacity transition
+     on .content-warning, as well as the hover transitions added above. */
+  body.is-embed .content-warning,
+  body.is-embed .cw-box,
+  body.is-embed .cw-box::before,
+  body.is-embed .cw-sub {
+    animation: none;
+    transition: none;
+  }
+}
+
+.interaction-panel {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+}
+
+.interaction-actions {
+  align-items: center;
+  background: #181818;
+  border-radius: 0.5rem;
+  border: 1px solid #333;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  height: 34px;
+  padding: 0;
+  position: relative;
+}
+
+.interaction-actions .action-btn {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  align-items: center;
+  background: transparent;
+  border-radius: 0;
+  border-right: 1px solid #2a2a2a;
+  color: #989898;
+  cursor: pointer;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  outline: none;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+  width: 44px;
+}
+
+.interaction-actions .action-btn .action-icon {
+  filter: brightness(0) saturate(100%) invert(66%) sepia(0%) saturate(0%) brightness(93%) contrast(88%);
+  height: var(--icon-lg);
+  width: var(--icon-lg);
+}
+
+.interaction-actions .action-btn.action-danger:hover {
+  background: rgba(212, 24, 61, 0.2);
+  color: #d4183d;
+}
+
+.interaction-actions .action-btn.action-danger:hover .action-icon {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(93%) saturate(5451%) hue-rotate(345deg) brightness(88%) contrast(97%);
+}
+
+.interaction-actions .action-btn:first-child {
+  border-bottom-left-radius: 0.4375rem;
+  border-top-left-radius: 0.4375rem;
+}
+
+.interaction-actions .action-btn:hover {
+  background: #2b2b2b;
+  color: #fff;
+}
+
+.interaction-actions .action-btn:hover .action-icon {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) brightness(100%) contrast(100%);
+}
+
+.interaction-actions .action-btn:last-child {
+  border-bottom-right-radius: 0.4375rem;
+  border-right: none;
+  border-top-right-radius: 0.4375rem;
+}
+
+.interaction-panel img:not([src$=".svg"]) {
+  image-rendering: pixelated !important;
+}
+
+.interaction-panel img[src$=".svg"] {
+  image-rendering: auto !important;
+}
+
+.interaction-panel svg {
+  shape-rendering: crispEdges !important;
+}
+
+.media-container {
+  align-items: stretch;
+  aspect-ratio: 16 / 9;
+  background: #1a1a1a;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  display: flex;
+  height: auto;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.media-container .alb-slide {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 100%;
+  height: 100%;
+  justify-content: center;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.media-container .album-media,
+.media-container .media-image,
+.media-container .media-video {
+  background: transparent;
+  border-radius: 0;
+  display: block;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: filter 0.4s cubic-bezier(.4, 0, .2, 1);
+  width: 100%;
+}
+
+.media-container .media-image,
+.media-container .media-video,
+.media-container>img,
+.media-container>video,
+.media-container .alb-slide>img,
+.media-container .alb-slide>video {
+  border-radius: 0;
+  box-sizing: border-box;
+  height: auto !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
+
+.media-container .playerjs,
+.media-container #preview-video,
+.media-container [id^="playerjs-"] {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.media-container .playerjs video,
+.media-container #preview-video video,
+.media-container [id^="playerjs-"] video {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.media-container .album-track {
+  display: flex;
+  flex-wrap: nowrap;
+  height: 100%;
+  transition: transform 0.35s cubic-bezier(.4, 0, .2, 1);
+  width: 100%;
+  will-change: transform;
+}
+
+.media-container .album-viewport {
+  border-radius: 0.5rem;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* Censored / on-moderation media: the content stays VISIBLE and is hidden behind
+   a real blur — not opacity:0, which painted an empty (black) box.
+   Ordering matters: this class is rendered server-side by preview.html and this
+   stylesheet is a render-blocking <link>, so the blur is in effect at the FIRST
+   paint. The content can never appear unblurred while the page loads, and JS is
+   not involved in applying it (preview.js only lays the warning overlay on top).
+   The blur is on the element itself rather than relying solely on the overlay's
+   backdrop-filter: backdrop-filter has no universal support, and where it is
+   unsupported the content would render fully visible — fail-open on censored
+   material. filter: blur() is supported everywhere and fails safe. */
+.media-container .blurred {
+  cursor: pointer;
+  filter: blur(28px);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.25s ease, filter 0.4s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ── Post-level censorship ─────────────────────────────────────────────────
+   `.blurred` above is a PER-FILE fact: preview.html stamps it from f.blur on
+   each album slide, so a 2-slide album with only the second file flagged gets
+   .blurred on slide 2 and nothing at all on slide 1.
+
+   Censorship is a property of the POST. `post-censored` is that fact — added to
+   #media-container by preview.js ensureOverlay() when ANY descendant matches its
+   censor selector, removed by revealContainer() on the single click that opens
+   the post. These two rules are everything it does.
+
+   Blur is applied to the slide's CHILDREN, not to .alb-slide itself: the slide is
+   `overflow: hidden` (see .media-container .alb-slide above), so blurring the
+   slide box would clip the blur's bleed and leave a hard, partly-sharp seam at
+   its edges. Blurring the child is also exactly where `.blurred` already puts it,
+   so a flagged slide and an unflagged one in the same censored post are hidden by
+   the identical mechanism and cannot drift apart. `> *` rather than a list of
+   media class names so a new slide content type is covered the day it is added.
+
+   Applied on BOTH surfaces, not scoped to body.is-embed: this is the censorship
+   contract, not the modal redesign. It can only match when the server rendered a
+   flagged file, so an uncensored post computes byte-for-byte what it did before. */
+.media-container.post-censored .alb-slide>* {
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+/* No paging controls until the post is opened. The arrows are the owner's
+   explicit requirement; the dots go with them because they are paging controls
+   too — .album-dot has its own click handler that moves the carousel — and the
+   counter row would otherwise announce the slide count of a post that is
+   supposed to be shut. preview.js carries the same guards on the click and swipe
+   handlers, so this cannot be defeated by CSS alone failing to load.
+
+   `!important` is deliberate and load-bearing, not decoration: `.album-counter`
+   declares `display: flex !important` (and the album-btn rules in this file lean
+   on !important throughout), so a plain `display: none` here would lose to it and
+   the row would stay on screen. A censorship gate must not be losable to a
+   specificity accident, so both selectors carry the flag. */
+.media-container.post-censored .album-btn,
+.media-container.post-censored .album-counter {
+  display: none !important;
+}
+
+.media-container .file-block {
+  align-items: center;
+  align-items: center !important;
+  display: flex;
+  display: flex !important;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center !important;
+  padding: 1.5rem !important;
+  padding: 2rem;
+  text-align: center !important;
+}
+
+.media-container .file-download {
+  background: var(--brand);
+  border-radius: var(--btn-radius);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.media-container .file-icon {
+  align-items: center;
+  display: flex;
+  height: 4rem;
+  justify-content: center;
+  width: 4rem;
+}
+
+.media-container .file-icon img {
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  width: 100%;
+}
+
+.media-container .file-name {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 4%;
+  line-height: 1.5rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.media-container .media-audio {
+  background: transparent;
+  border-radius: 0.75rem;
+  max-width: 37.5rem;
+  outline: none;
+  width: 100%;
+}
+
+.media-container .media-image {
+  cursor: zoom-in !important;
+}
+
+.media-container .media-image,
+.media-container .media-video {
+  background: transparent;
+  border-radius: 0;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: filter 0.4s cubic-bezier(.4, 0, .2, 1);
+  width: 100%;
+}
+
+.media-container .playerjs [aria-label*="Share"],
+.media-container .playerjs [aria-label*="╨ƒ╨╛╨┤╨╡╨╗╨╕╤é╤î╤ü╤Å"],
+.media-container .playerjs [class*="share"],
+.media-container .playerjs [id*="share"],
+.media-container .playerjs [title*="Share"],
+.media-container .playerjs [title*="╨ƒ╨╛╨┤╨╡╨╗╨╕╤é╤î╤ü╤Å"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.media-container .site-audio-player .mute-btn {
+  align-items: center !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.media-container .site-audio-player .mute-btn .mute-icon {
+  display: block !important;
+  height: var(--icon-md) !important;
+  max-height: 1.125rem !important;
+  max-width: 1.125rem !important;
+  width: var(--icon-md) !important;
+}
+
+.media-container .site-audio-player .play-btn {
+  align-items: center !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.media-container .site-audio-player.media-audio {
+  align-self: center;
+  height: auto;
+  max-height: none;
+}
+
+.media-container button.album-btn {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: rgba(17, 17, 17, 0.72) !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  height: 40px !important;
+  width: 40px !important;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.3s ease, visibility 0.3s ease !important;
+  z-index: 50000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.media-container.controls-visible button.album-btn {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.media-container button.album-btn:hover {
+  background: #8bb030 !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  transform: translateY(-50%) scale(1.05) !important;
+}
+
+.media-container button.album-btn svg {
+  display: block;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: #ffffff;
+}
+
+.media-container button.album-btn.left {
+  transform: translate(-50%, -50%);
+  left: 12px !important;
+}
+
+.media-container button.album-btn.right {
+  transform: translate(50%, -50%);
+  right: 12px !important;
+}
+
+.media-container.album-wrap {
+  overflow: visible;
+}
+
+.media-container.album-wrap .album-counter {
+  z-index: 999999;
+}
+
+.post-card {
+  background: #262626;
+  border-radius: 1rem;
+  border: 1px solid #333;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 73rem;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.preview-content {
+  margin: 0 auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.preview-page {
+  background: var(--surface-ground);
+  color-scheme: dark;
+}
+
+.private-badge {
+  align-items: center;
+  background: #1a1a1a;
+  border-radius: 0.5rem;
+  color: #888;
+  display: flex;
+  font-size: 0.875rem;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+}
+
+.replies-toggle-btn {
+  align-items: center;
+  background: none;
+  border: none;
+  color: #789d2a;
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  margin-left: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.replies-toggle-btn-bottom {
+  margin-top: 0.25rem;
+}
+
+.replies-toggle-btn:hover {
+  text-decoration: underline;
+}
+
+.reply-cancel-btn {
+  background: #333;
+  border-radius: 0.5rem;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.5rem 0.875rem;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.reply-cancel-btn:hover {
+  background: #3a3a3a;
+}
+
+.reply-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.reply-input {
+  background: #1a1a1a;
+  border-radius: 0.5rem;
+  border: 1px solid #333;
+  box-sizing: border-box;
+  color: #fff;
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  outline: none;
+  padding: 0.5rem 0.875rem;
+  resize: none;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.reply-input::placeholder {
+  color: #666;
+}
+
+.reply-input:focus {
+  border-color: #789d2a;
+}
+
+.reply-submit-btn {
+  background: #789d2a;
+  border-radius: 0.5rem;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.5rem 0.875rem;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.reply-submit-btn:disabled {
+  background: #333;
+  cursor: not-allowed;
+}
+
+.reply-submit-btn:hover {
+  background: #8fb032;
+}
+
+.site-audio-player {
+  align-items: center;
+  background: var(--surface, #262626);
+  border-radius: 0.625rem;
+  border: 0.0625rem solid #c9c9c966;
+  box-sizing: border-box;
+  color-scheme: dark;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  font-size: 0.875rem;
+  font-size: 1em;
+  font-weight: 500;
+  gap: 0.5rem 0.75rem;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-rows: auto 1fr auto;
+  max-height: 100%;
+  max-width: 100%;
+  overflow: visible;
+  padding: 0.625rem 0.75rem;
+  scrollbar-color: unset !important;
+  scrollbar-width: none !important;
+  text-align: center;
+  width: 100%;
+}
+
+.site-audio-player .handle {
+  background: #fff;
+  border-radius: 50%;
+  border: 0.125rem solid rgba(0, 0, 0, 0.25);
+  height: 0.875rem;
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  width: 0.875rem;
+  z-index: 1000;
+}
+
+.site-audio-player .handle::after {
+  background: transparent;
+  border-radius: 50%;
+  content: '';
+  height: 2.25rem;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.25rem;
+}
+
+.site-audio-player .mute-btn {
+  align-items: center;
+  all: unset;
+  background: transparent;
+  border-radius: 0.375rem;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.04);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  height: 2.25rem;
+  justify-content: center;
+  width: 2.25rem;
+}
+
+.site-audio-player .mute-btn .mute-icon {
+  display: block;
+  height: var(--icon-md);
+  width: var(--icon-md);
+}
+
+.site-audio-player .mute-btn svg {
+  display: block;
+  height: var(--icon-sm);
+  width: var(--icon-sm);
+}
+
+.site-audio-player .play-btn {
+  align-items: center;
+  all: unset;
+  background: transparent;
+  border-radius: 50%;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.06);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  height: 2.25rem;
+  justify-content: center;
+  width: 2.25rem;
+}
+
+.site-audio-player .play-btn img {
+  display: block;
+  height: var(--icon-sm);
+  object-fit: contain;
+  width: var(--icon-sm);
+}
+
+.site-audio-player .play-btn svg {
+  display: block;
+  fill: #fff;
+  height: var(--icon-sm);
+  width: var(--icon-md);
+  width: var(--icon-sm);
+}
+
+.site-audio-player .player-controls {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  justify-content: space-between;
+}
+
+.site-audio-player .player-left-controls {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-audio-player .player-right-controls {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.site-audio-player .player-title {
+  color: #e6e6e6;
+  font-size: 0.8125rem;
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  justify-self: start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-audio-player .progress {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0.375rem;
+  flex: 1 1 auto;
+  height: 0.5rem;
+  min-width: 0;
+  overflow: visible;
+  position: relative;
+  width: auto;
+}
+
+.site-audio-player .progress .fill {
+  background: var(--brand, #789d2a);
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 0%;
+}
+
+.site-audio-player .progress .fill,
+.site-audio-player .volume .fill {
+  border-radius: 0.375rem;
+  height: 100%;
+}
+
+.site-audio-player .progress,
+.site-audio-player .volume {
+  background: rgba(255, 255, 255, 0.06);
+  cursor: ew-resize;
+  position: relative;
+}
+
+.site-audio-player .progress-time {
+  align-items: center;
+  display: flex;
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+.site-audio-player .progress-wrap {
+  align-items: center;
+  align-self: end;
+  display: flex;
+  gap: 0.5rem;
+  grid-column: 1 / span 4;
+  grid-row: 3;
+  order: 2;
+  width: 100%;
+}
+
+.site-audio-player .progress-wrap-bottom {
+  display: block !important;
+  grid-column: 1 / span 4;
+  grid-row: 3;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.site-audio-player .progress-wrap-bottom .fill {
+  background: var(--brand, #789d2a) !important;
+  border-radius: 0.25rem !important;
+  display: block !important;
+  height: 100% !important;
+  left: 0 !important;
+  position: absolute !important;
+  top: 0 !important;
+  transition: width 0.05s linear !important;
+  width: 0% !important;
+}
+
+.site-audio-player .progress-wrap-bottom .progress {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 0.25rem;
+  box-sizing: border-box !important;
+  cursor: pointer;
+  display: block !important;
+  height: 0.5rem !important;
+  overflow: visible !important;
+  position: relative;
+  width: 100% !important;
+}
+
+.site-audio-player .progress-wrap-bottom .progress-time {
+  display: none !important;
+}
+
+.site-audio-player .time {
+  align-items: center;
+  color: var(--ink-2, #989898);
+  display: flex;
+  font-size: 0.8125rem;
+  height: 1.5rem;
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+.site-audio-player .volume {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0.375rem;
+  height: 0.375rem;
+  overflow: visible;
+  width: 2.25rem;
+}
+
+.site-audio-player .volume .fill {
+  background: var(--brand, #789d2a);
+  height: 100%;
+  width: 60%;
+}
+
+.site-audio-player .volume .handle {
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.site-audio-player.playing .play-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sort-option {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  display: block;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  transition: background-color 0.15s ease;
+  width: 100%;
+}
+
+.sort-option.active {
+  color: #789d2a;
+  font-weight: 600;
+}
+
+.sort-option:hover {
+  background: #262626;
+}
+
+.stat-group {
+  align-items: center;
+  display: flex;
+  gap: 0.625rem;
+}
+
+.stat-group svg {
+  height: var(--icon-lg);
+  stroke: #888;
+  width: var(--icon-lg);
+}
+
+.stat-img-sm {
+  height: var(--icon-lg);
+  width: var(--icon-lg);
+}
+
+.stat-value {
+  color: #aaa;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.stat-value-muted {
+  color: #888;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.views-group {
+  gap: 0.5rem;
+  margin-left: auto;
+  color: var(--ink-2);
+}
+
+.views-group .stat-img-sm {
+  height: var(--icon-lg);
+  width: var(--icon-lg);
+}
+
+.views-group .stat-value-muted {
+  color: inherit;
+  font-size: 1.25rem;
+}
+
+.vote-btn {
+  flex: 1;
+  align-items: center;
+  background: transparent;
+  border-radius: 0;
+  border-right: 1px solid #2a2a2a;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  width: 40px;
+}
+
+.vote-btn img {
+  flex-shrink: 0;
+  height: var(--icon-lg);
+  width: var(--icon-lg);
+}
+
+.vote-btn.vote-down {
+  border-right: none;
+}
+
+.vote-btn:hover {
+  background: #1a1a1a;
+}
+
+.vote-down.active,
+.vote-down:hover {
+  background: rgba(212, 24, 61, 0.2);
+  color: #d4183d;
+}
+
+.vote-group {
+  width: 7.5rem;
+  align-items: center;
+  background: #181818;
+  border-radius: 0.5rem;
+  border: 1px solid #333;
+  display: flex;
+  gap: 0;
+  height: 34px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.vote-score {
+  flex: 1;
+  width: 0;
+  align-items: center;
+  border-right: 1px solid #2a2a2a;
+  color: #aaa;
+  display: flex;
+  font-size: 1.125rem;
+  font-family: 'Handjet', monospace;
+  font-weight: 600;
+  height: 100%;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 0.25rem;
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
+  min-width: 30px;
+}
+
+.vote-score.score-down {
+  color: #d4183d;
+}
+
+.vote-score.score-up {
+  color: #789d2a;
+}
+
+.vote-up.active,
+.vote-up:hover {
+  background: rgba(120, 157, 42, 0.2);
+  color: #789d2a;
+}
+
+@keyframes comment-target-highlight {
+  0% {
+    background: rgba(120, 157, 42, 0.32);
+  }
+
+  100% {
+    background: rgba(120, 157, 42, 0.0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .preview-content {
+    max-width: 100%;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-audio-player {
+    font-size: 0.8125rem !important;
+    gap: 0.5rem !important;
+    padding: 0.625rem 0.75rem !important;
+  }
+
+  .site-audio-player .mute-btn {
+    height: 2rem !important;
+    width: 2rem !important;
+  }
+
+  .site-audio-player .mute-btn img,
+  .site-audio-player .mute-btn svg {
+    display: block !important;
+    height: var(--icon-sm) !important;
+    width: var(--icon-sm) !important;
+  }
+
+  .site-audio-player .play-btn {
+    height: 2.5rem !important;
+    width: 2.5rem !important;
+  }
+
+  .site-audio-player .play-btn img,
+  .site-audio-player .play-btn svg {
+    display: block !important;
+    height: var(--icon-sm) !important;
+    width: var(--icon-sm) !important;
+  }
+
+  .site-audio-player .player-left-controls {
+    gap: 0.625rem !important;
+  }
+
+  .site-audio-player .player-right-controls {
+    gap: 0.375rem !important;
+  }
+
+  .site-audio-player .player-title {
+    font-size: 0.8125rem !important;
+  }
+
+  .site-audio-player .time {
+    font-size: 0.75rem !important;
+    min-width: 3.125rem !important;
+  }
+
+  .site-audio-player .volume {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #post-desc {
+    font-size: 0.9375rem;
+  }
+
+  .action-btn {
+    padding: 0.375rem;
+  }
+
+  .author-avatar {
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .author-date {
+    font-size: 0.8125rem;
+  }
+
+  .author-name {
+    font-size: 1rem;
+  }
+
+  .author-telegram,
+  .author-telegram-link {
+    font-size: 0.8125rem;
+  }
+
+  .comment-author-avatar {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+
+  .comment-author-name,
+  .comment-text {
+    font-size: 0.875rem;
+  }
+
+  .comment-avatar-col {
+    flex-shrink: 0;
+    margin-right: 0.25rem;
+  }
+
+  .comment-avatar-sm {
+    height: 2rem;
+    width: 2rem;
+  }
+
+  .comment-form {
+    gap: 0.5rem;
+  }
+
+  .comment-input {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .comment-score {
+    font-size: 0.8125rem;
+  }
+
+  .comment-submit-btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .comments-section {
+    padding: 0;
+  }
+
+  .comments-sort-btn {
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .comments-title {
+    font-size: 1.125rem;
+  }
+
+  .cw-box {
+    border-radius: 0.625rem;
+  }
+
+  .cw-sub {
+    font-size: 0.875rem;
+  }
+
+  .cw-title {
+    font-size: 1.25rem;
+  }
+
+  .interaction-actions {
+    gap: 0;
+    height: 2rem;
+    padding: 0;
+  }
+
+  .interaction-actions .action-btn {
+    font-size: 0.875rem;
+    height: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .interaction-main {
+    gap: 0.75rem;
+  }
+
+  .post-card {
+    border-radius: 0.625rem;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .preview-content {
+    gap: 0.75rem;
+    padding: 0.375rem;
+  }
+
+  .private-badge {
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .reply-cancel-btn,
+  .reply-submit-btn {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .reply-input {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .stat-value,
+  .stat-value-muted {
+    font-size: 0.875rem;
+  }
+
+  .vote-btn {
+    height: 100%;
+    padding: 0;
+    width: auto;
+  }
+
+  .vote-btn img {
+    height: var(--icon-sm);
+    width: var(--icon-sm);
+  }
+
+  .vote-group {
+    border-radius: 0.5rem;
+    height: 2rem;
+    width: 6.5rem;
+  }
+
+  .vote-score {
+    font-size: 0.9375rem;
+    padding: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  #page-wrap {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .album-audio.site-audio-player {
+    gap: 0.5rem !important;
+    margin: 0.5rem !important;
+    max-width: 100% !important;
+    padding: 0.625rem 0.875rem !important;
+    width: 100% !important;
+  }
+
+  .album-audio.site-audio-player .mute-btn {
+    height: 2rem !important;
+    width: 2rem !important;
+  }
+
+  .album-audio.site-audio-player .play-btn {
+    height: 2.5rem !important;
+    width: 2.5rem !important;
+  }
+
+  .album-audio.site-audio-player .player-controls {
+    gap: 0.625rem !important;
+  }
+
+  .album-audio.site-audio-player .player-title {
+    font-size: 0.8125rem;
+  }
+
+  .album-wrap .album-counter,
+  .media-container .album-counter {
+    z-index: 999999;
+  }
+
+  .centered-form {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .media-container {
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    height: auto;
+    left: 0;
+    margin: 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+    right: 0;
+    width: 100%;
+  }
+
+  .media-container .alb-slide {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .media-container .album-media,
+  .media-container .album-media img,
+  .media-container .album-media video,
+  .media-container img,
+  .media-container video {
+    box-sizing: border-box;
+    height: 100% !important;
+    max-height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .media-container .album-media.playerjs {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .media-container .album-track {
+    align-items: stretch !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: 100% !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .media-container .album-viewport {
+    box-sizing: border-box;
+    padding: 0;
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .preview-page #alb-track,
+  .preview-page #alb-viewport,
+  .preview-page .alb-slide,
+  .preview-page .album-track,
+  .preview-page .album-viewport {
+    box-sizing: border-box;
+    margin: 0;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .preview-page #alb-track,
+  .preview-page .album-track {
+    align-items: stretch !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: 100% !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .preview-page #alb-viewport,
+  .preview-page .album-viewport {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .preview-page #alb-viewport,
+  .preview-page .album-viewport,
+  .preview-page .media-container {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .preview-page .alb-slide {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .preview-page .alb-slide .file-block,
+  .preview-page .alb-slide audio,
+  .preview-page .alb-slide>* {
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+  }
+
+  .preview-page .alb-slide img,
+  .preview-page .alb-slide video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .preview-page .alb-slide [style*="calc(100vw"] {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .preview-page .alb-slide>* {
+    align-self: center !important;
+    box-sizing: border-box !important;
+    margin: auto !important;
+    max-width: 100% !important;
+  }
+
+  .preview-page .album-audio,
+  .preview-page .site-audio-player {
+    align-self: center !important;
+    margin: 0 auto !important;
+  }
+
+  .preview-page .album-media,
+  .preview-page .media-image,
+  .preview-page .media-video {
+    align-self: center !important;
+    display: block !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    max-height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    width: 100% !important;
+  }
+
+  .preview-page .album-media.playerjs {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .preview-page .album-track {
+    align-items: stretch !important;
+    gap: 0 !important;
+  }
+
+  .preview-page .file-block {
+    align-items: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 16px !important;
+    text-align: center !important;
+  }
+
+  .preview-page .media-container {
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+
+  .preview-page .media-container [style*="100vw"] {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .preview-page .media-container,
+  .preview-page .media-container * {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .site-audio-player {
+    background: var(--surface, #262626) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    font-size: 14px !important;
+    gap: 10px !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    padding: 12px 16px !important;
+  }
+
+  .site-audio-player .mute-btn {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 6px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    height: 36px !important;
+    width: 36px !important;
+  }
+
+  .site-audio-player .mute-btn img,
+  .site-audio-player .mute-btn svg {
+    display: block !important;
+    height: var(--icon-sm) !important;
+    width: var(--icon-sm) !important;
+  }
+
+  .site-audio-player .play-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    flex-shrink: 0 !important;
+    height: 44px !important;
+    width: 44px !important;
+  }
+
+  .site-audio-player .play-btn img,
+  .site-audio-player .play-btn svg {
+    display: block !important;
+    height: var(--icon-md) !important;
+    width: var(--icon-md) !important;
+  }
+
+  .site-audio-player .player-controls {
+    align-items: center !important;
+    display: flex !important;
+    gap: 12px !important;
+    grid-column: unset !important;
+    grid-row: unset !important;
+    width: 100% !important;
+  }
+
+  .site-audio-player .player-left-controls {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .site-audio-player .player-right-controls {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+  }
+
+  .site-audio-player .player-title {
+    color: #fff;
+    flex: 1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-audio-player .progress-time,
+  .site-audio-player .progress-wrap-bottom .progress-time {
+    display: none;
+  }
+
+  .site-audio-player .progress-wrap-bottom {
+    display: block;
+    margin-top: 0.5rem;
+    order: 2;
+    width: 100%;
+  }
+
+  .site-audio-player .progress-wrap-bottom .progress {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 0.25rem;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: block;
+    height: 0.5rem;
+    overflow: visible;
+    position: relative;
+    width: 100%;
+  }
+
+  .site-audio-player .progress-wrap-bottom .progress .fill {
+    background: var(--brand, #789d2a);
+    border-radius: 0.25rem;
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    left: 0;
+    max-width: 100%;
+    position: absolute;
+    top: 0;
+    transition: width 0.1s ease;
+    width: 0%;
+  }
+
+  .site-audio-player .volume {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0.125rem;
+    height: 0.25rem;
+    width: 3.125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #author-block {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  #post-desc {
+    font-size: 1rem;
+  }
+
+  .action-btn {
+    padding: 0.5rem;
+  }
+
+  .action-btn .action-icon {
+    height: var(--icon-md);
+    width: var(--icon-md);
+  }
+
+  .action-btn span {
+    display: none;
+  }
+
+  .author-avatar {
+    height: 3rem;
+    width: 3rem;
+  }
+
+  .author-date {
+    font-size: 0.875rem;
+  }
+
+  .author-name {
+    font-size: 1.0625rem;
+  }
+
+  .author-right {
+    align-self: flex-start;
+  }
+
+  .comment-item {
+    gap: 0.375rem;
+  }
+
+  .comment-replies {
+    padding-left: 0.375rem;
+  }
+
+  .comment-submit-btn {
+    align-self: flex-end;
+  }
+
+  .comments-section {
+    padding: 0;
+  }
+
+  .comments-title {
+    font-size: 1.25rem;
+  }
+
+  .interaction-actions {
+    gap: 0;
+    height: 2rem;
+    padding: 0;
+  }
+
+  .interaction-actions .action-btn {
+    font-size: 0.875rem;
+    height: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .interaction-main {
+    gap: 1rem;
+  }
+
+  .media-container {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    height: auto;
+    width: 100%;
+  }
+
+  .post-card {
+    border-radius: 0.75rem;
+    gap: 0.875rem;
+    padding: 1.5rem;
+  }
+
+  .preview-content {
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  #media-container {
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    display: flex;
+    height: auto;
+    justify-content: center;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center;
+    width: 100%;
+  }
+
+  #page-wrap {
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24px;
+    padding-left: max(16px, env(safe-area-inset-left)) !important;
+    padding-right: max(16px, env(safe-area-inset-right)) !important;
+  }
+
+  #page-wrap,
+  .centered-form,
+  .preview-page {
+    overflow-x: hidden;
+  }
+
+  #post-desc,
+  #post-title {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+    width: 100% !important;
+    word-break: break-word !important;
+    word-wrap: break-word !important;
+  }
+
+  #preview-audio,
+  #preview-image,
+  #preview-video {
+    display: block;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100%;
+  }
+
+  .media-container {
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    height: auto;
+    max-width: 100%;
+    overflow: hidden;
+    padding-left: 0;
+    padding-right: 0;
+    width: 100%;
+  }
+
+  .media-container .alb-slide {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .media-container .album-media,
+  .media-container .media-image,
+  .media-container .media-video {
+    box-sizing: border-box;
+    height: 100% !important;
+    max-height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .media-container .album-track {
+    align-items: stretch !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: 100% !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .media-container .album-viewport {
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .media-container button.album-btn.left {
+    left: 8px !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .media-container button.album-btn.right {
+    right: 8px !important;
+    transform: translateY(-50%) !important;
+  }
+}
+
+@media (min-width: 600px) {
+  .site-audio-player .volume {
+    height: 0.5rem;
+    width: 5rem;
+  }
+}
+
+@media (min-width: 901px) {
+
+  #alb-viewport img,
+  #alb-viewport video {
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  #preview-image,
+  #preview-video {
+    height: 100% !important;
+    object-fit: contain;
+    width: 100% !important;
+  }
+}
+
+body.is-embed {
+  padding-top: 0 !important;
+  background: transparent !important;
+  min-height: auto !important;
+}
+
+/* The embed now fills a FIXED dialog box that the host sizes (feed.css), so the
+   100px band that used to sit above and below the post is gone: the dismissable
+   backdrop is the host overlay OUTSIDE the iframe, not padding inside it, and
+   100px top+bottom cost a quarter of the dialog once the layout stopped being
+   content-height driven. Per-breakpoint vertical padding is re-added at the end
+   of this file. */
+body.is-embed #page-wrap {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body.is-embed .centered-form {
+  animation: none !important;
+  transform: none !important;
+}
+
+body.is-embed .comments-section {
+  background: #262626 !important;
+  border-radius: 1rem !important;
+  border: 1px solid #333 !important;
+  padding: 1.5rem !important;
+  box-sizing: border-box !important;
+  margin-top: 1.5rem !important;
+}
+
+/* Fullscreen Mode Layout Overrides */
+#media-container:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  background: #000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#media-container:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  background: #000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#media-container:fullscreen .album-viewport,
+#media-container:-webkit-full-screen .album-viewport {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+#media-container:fullscreen .album-track,
+#media-container:-webkit-full-screen .album-track {
+  height: 100% !important;
+}
+
+#media-container:fullscreen .album-media,
+#media-container:fullscreen .media-image,
+#media-container:fullscreen .media-video,
+#media-container:-webkit-full-screen .album-media,
+#media-container:-webkit-full-screen .media-image,
+#media-container:-webkit-full-screen .media-video {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+}
+
+/* Force dark background in native fullscreen mode */
+html:fullscreen,
+body:fullscreen,
+html:-webkit-full-screen,
+body:-webkit-full-screen,
+:fullscreen,
+:-webkit-full-screen {
+  background: #000000 !important;
+  background-color: #000000 !important;
+}
+
+/* Modal styles for Report Modal */
+.modal-overlay {
+  align-items: center;
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  background: rgba(0, 0, 0, 0);
+  display: none;
+  height: 100%;
+  justify-content: center;
+  left: 0;
+  position: fixed;
+  top: 0;
+  transition: background 220ms ease, -webkit-backdrop-filter 220ms ease, backdrop-filter 220ms ease;
+  width: 100%;
+  z-index: 99999;
+}
+
+.modal-overlay.active {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: var(--overlay);
+  display: flex;
+}
+
+.modal-content {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: var(--modal-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 auto;
+  max-height: 90vh;
+  position: relative;
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.complaint-modal {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0 auto;
+  background: var(--surface) !important;
+  border: var(--modal-border) !important;
+  border-radius: var(--radius-lg) !important;
+  max-width: 520px !important;
+  min-width: 320px !important;
+  width: calc(100% - 32px) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  animation: modalFadeIn 0.3s ease;
+}
+
+.report-form-state,
+.report-success-state {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+}
+
+.report-modal-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.report-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  padding: 0;
+}
+
+.report-modal-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.report-modal-close svg {
+  display: block;
+}
+
+.report-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  width: 100%;
+}
+
+.report-notice {
+  position: relative;
+  padding: 24px 32px 8px 50px;
+  box-sizing: border-box;
+}
+
+.report-notice-line {
+  position: absolute;
+  left: 32px;
+  top: 24px;
+  width: 2px;
+  height: 48px;
+  background: var(--brand, #789d2a);
+}
+
+.report-notice-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.report-notice-secondary {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.report-section-title {
+  padding: 20px 32px 12px;
+  font-size: 13px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+}
+
+.report-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.report-option-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 17px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.report-option-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.report-option-item.active {
+  background: rgba(120, 157, 42, 0.12) !important;
+  border-color: rgba(120, 157, 42, 0.35) !important;
+}
+
+.report-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.report-option-item.active .report-radio {
+  border-color: var(--brand, #789d2a) !important;
+}
+
+.report-radio-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.report-option-item.active .report-radio-inner {
+  background: var(--brand, #789d2a) !important;
+}
+
+.report-option-label {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s ease;
+  font-weight: 500;
+}
+
+.report-option-item.active .report-option-label {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.report-other-input-container {
+  padding: 8px 32px 0;
+  box-sizing: border-box;
+}
+
+.report-other-input-container textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #ffffff;
+  padding: 12px 17px;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.report-other-input-container textarea:focus {
+  border-color: var(--brand, #789d2a);
+}
+
+.report-footer {
+  padding: 20px 32px 24px;
+}
+
+.report-submit-btn {
+  width: 100%;
+  height: 56px;
+  border-radius: 10px;
+  border: none;
+  background: var(--brand, #789d2a);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.report-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.report-submit-btn:disabled {
+  background: rgba(120, 157, 42, 0.2);
+  color: rgba(255, 255, 255, 0.3);
+  cursor: not-allowed;
+}
+
+/* Success State */
+.report-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 32px;
+  box-sizing: border-box;
+}
+
+.success-icon-container {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(120, 157, 42, 0.15);
+  border: 1px solid rgba(120, 157, 42, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand, #789d2a);
+  margin-bottom: 20px;
+}
+
+.success-icon-box svg {
+  display: block;
+}
+
+.success-text-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.success-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.success-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 320px;
+}
+
+.success-footer {
+  padding-top: 8px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.success-button {
+  background: var(--brand, #789d2a);
+  color: #ffffff;
+  height: 52px;
+  padding: 0 40px;
+  border-radius: 10px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.success-button:hover {
+  filter: brightness(1.1);
+}
+
+.admin-moderation-badge {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(234, 179, 8, 0.2);
+  color: #eab308;
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+.admin-moderation-badge:hover {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #22c55e !important;
+  border-color: rgba(34, 197, 94, 0.3) !important;
+}
+
+.admin-moderation-badge:hover .badge-icon-pending,
+.admin-moderation-badge:hover .badge-text-pending {
+  display: none !important;
+}
+
+.admin-moderation-badge:hover .badge-icon-hover,
+.admin-moderation-badge:hover .badge-text-hover {
+  display: inline-block !important;
+}
+
+/* Edit Modal */
+.edit-modal-content {
+  background: #121212;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  width: 760px;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-modal-header {
+  background: #161616;
+  border-bottom: 1px solid #222;
+  padding: 16px 16px 17px 16px;
+  flex-shrink: 0;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.edit-modal-title {
+  font-family: 'Handjet', monospace;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 1.8px;
+  color: #ffffff;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.edit-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-label {
+  font-family: 'Handjet', monospace;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.55px;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.edit-input-wrapper {
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 11px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.edit-input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'Handjet', monospace;
+  font-size: 18px;
+  width: 100%;
+  outline: none;
+  padding-right: 32px;
+}
+
+.edit-textarea-wrapper {
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  height: 122px;
+  display: flex;
+  padding: 11px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.edit-textarea {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'Handjet', monospace;
+  font-size: 18px;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  outline: none;
+  padding-right: 32px;
+}
+
+.edit-input::placeholder,
+.edit-textarea::placeholder {
+  font-family: 'Handjet', monospace;
+}
+
+.edit-toggles-row {
+  display: flex;
+  gap: 16px;
+}
+
+.edit-toggle-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.edit-toggle-wrapper {
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  height: 42px;
+  display: flex;
+  padding: 6px;
+  gap: 5px;
+  box-sizing: border-box;
+}
+
+.edit-toggle-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #666666;
+  font-family: 'Handjet', monospace;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-toggle-btn.active {
+  background: rgba(120, 157, 42, 0.2);
+  border: 1px solid rgba(120, 157, 42, 0.3);
+  color: #789d2a;
+}
+
+.edit-toggle-btn img {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  filter: brightness(0) saturate(100%) invert(43%) sepia(5%) saturate(18%) hue-rotate(314deg) brightness(92%) contrast(85%);
+}
+
+.edit-toggle-btn.active img {
+  filter: brightness(0) saturate(100%) invert(60%) sepia(34%) saturate(836%) hue-rotate(35deg) brightness(97%) contrast(86%);
+}
+
+.edit-switch-wrapper {
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.edit-switch-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-switch-inner img {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  filter: brightness(0) saturate(100%) invert(43%) sepia(5%) saturate(18%) hue-rotate(314deg) brightness(92%) contrast(85%);
+}
+
+.edit-switch-wrapper.active .edit-switch-inner img {
+  filter: brightness(0) saturate(100%) invert(60%) sepia(34%) saturate(836%) hue-rotate(35deg) brightness(97%) contrast(86%);
+}
+
+.edit-switch-inner span {
+  color: #666666;
+  font-family: 'Handjet', monospace;
+  font-size: 18px;
+}
+
+.edit-switch-track {
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 20px;
+  width: 36px;
+  height: 20px;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.edit-switch-thumb {
+  background: #555555;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all 0.2s ease;
+}
+
+.edit-switch-wrapper.active .edit-switch-track {
+  background: rgba(120, 157, 42, 0.2);
+  border-color: rgba(120, 157, 42, 0.3);
+}
+
+.edit-switch-wrapper.active .edit-switch-thumb {
+  background: #789d2a;
+  left: calc(100% - 16px);
+}
+
+.edit-switch-wrapper.active .edit-switch-inner span {
+  color: #789d2a;
+}
+
+.edit-slides-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edit-slides-hint {
+  background: #111111;
+  border: 1px solid #222222;
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: #555555;
+  font-family: 'Handjet', monospace;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hint-mobile {
+  display: none;
+}
+
+.edit-slides-container {
+  background: #0a0a0a;
+  border: 1px solid #222222;
+  border-radius: 10px;
+  height: 210px;
+  padding: 13px 13px 17px 13px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.edit-slides-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.edit-slides-container::-webkit-scrollbar-thumb {
+  background-color: #333;
+  border-radius: 4px;
+}
+
+.edit-slides-list {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+}
+
+.edit-slide-item {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  width: 150px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  padding: 11px;
+  gap: 10px;
+  cursor: grab;
+  user-select: none;
+}
+
+.edit-slide-item:active {
+  cursor: grabbing;
+}
+
+.edit-slide-drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.edit-slide-preview {
+  background: #000000;
+  border: 1px solid #222222;
+  border-radius: 6px;
+  height: 96px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-slide-preview img,
+.edit-slide-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.edit-slide-name {
+  color: #777777;
+  font-family: 'Handjet', monospace;
+  font-size: 15px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edit-modal-footer {
+  background: #161616;
+  border-top: 1px solid #222222;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px;
+  gap: 12px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  flex-shrink: 0;
+}
+
+.edit-cancel-btn {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  color: #aaaaaa;
+  font-family: 'Handjet', monospace;
+  font-weight: 500;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.edit-cancel-btn:hover {
+  color: #ffffff;
+}
+
+.edit-save-btn {
+  background: #789d2a;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  color: #ffffff;
+  font-family: 'Handjet', monospace;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.edit-save-btn:hover {
+  opacity: 0.9;
+}
+
+.edit-emote-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #666;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 2;
+}
+
+.edit-emote-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.edit-textarea-wrapper .edit-emote-btn {
+  top: 12px;
+}
+
+@media (max-width: 600px) {
+  .edit-modal-content {
+    width: 95vw;
+    max-height: 95vh;
+    padding: 0;
+  }
+
+  .edit-modal-header {
+    padding: 16px 16px 12px 16px;
+  }
+
+  .edit-modal-body {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .edit-modal-footer {
+    padding: 16px;
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+
+  .edit-cancel-btn,
+  .edit-save-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    padding: 12px 16px;
+  }
+
+  .edit-toggles-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .edit-slides-container {
+    height: 250px;
+    padding: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .hint-desktop {
+    display: none;
+  }
+
+  .hint-mobile {
+    display: inline;
+  }
+
+  .edit-slides-list {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+  }
+
+  .edit-slide-item {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 12px;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+
+  .edit-slide-preview {
+    width: 60px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .edit-slide-name {
+    text-align: left;
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
+   Post preview — MODAL (embed) layout.
+
+   /{code} and /{code}?embed=1 are the SAME document, forked only by
+   `body.is-embed`. The standalone page is not part of this redesign, so every
+   LAYOUT rule below is scoped to `body.is-embed`. The only two unscoped rules
+   in this block are the ones that neutralise the .media-stage wrapper markup
+   so the standalone page renders exactly as it did before that wrapper
+   existed.
+
+   In the modal the HOST owns the box: feed.css centres a fixed
+   min(1160px, 100%) x min(880px, 100%) dialog inside #post-preview-modal and
+   the iframe fills it at 100%/100%. Nothing here may report or depend on
+   content height — the old 'resize' postMessage that let this document dictate
+   the iframe height is deleted (preview.html sender, feed.js receiver).
+
+   Wide (iframe >= 1100px): media stage owns a full-height left column; author
+   / title / description / interaction / comments stack in a 452px right rail
+   whose comment list is the only scroller.
+
+   Narrow (iframe < 1100px): the historical stacked card, scrolling as one
+   column inside the dialog.
+
+   No shadows anywhere by owner rule — the mockup's shadow on the media frame
+   is deliberately dropped and replaced by the ambient/vignette depth cue.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   .media-stage / .media-ambient / .media-vignette exist in the markup on BOTH
+   surfaces. Outside the embed they must contribute NOTHING.
+
+   `display: contents` erases the wrapper's box entirely, so #media-container
+   goes back to being a direct flex item of .post-card — same parent, same
+   siblings, same gap, same geometry as before the wrapper was introduced.
+   `display: none` (not `visibility`) on the two decorative layers keeps them
+   out of the box tree, so they cannot alter .post-card's child list either.
+   -------------------------------------------------------------------------- */
+.media-stage {
+  display: contents;
+}
+
+.media-ambient,
+.media-vignette {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Embed shell — fill the iframe exactly, never scroll at document level.
+
+   `height: 100vh`, not `height: 100%`: inside an iframe the viewport IS the
+   frame's content box, so this needs no `html { height: 100% }` — which could
+   not be written from this file anyway, because `is-embed` lives on <body>.
+   The `overflow: hidden` half is already asserted by the embed-only <style>
+   block in preview.html; restated here so this file alone is enough to reason
+   about the embed's scroll model.
+
+   `!important` on the height defends that intent against style.css:1053,
+   `html.no-scroll, body.no-scroll, body.modal-open { height: 100% !important }`
+   — a scroll-lock helper written for the standalone site. preview.html puts
+   `no-scroll` on <body> for every AUDIO post whether embedded or not, so in the
+   modal that rule was winning on importance, and `height: 100%` against an
+   <html> that only carries `min-height: 100vh` is indeterminate and falls back
+   to `auto`. Measured at 1440x900: the audio modal's <body> came out 517.1px
+   inside an 862px dialog, so the rail stopped two thirds of the way down and
+   the media stage centred its player against the wrong box. Every other media
+   type was 862px. `modal-open` cannot reach this document — head.html, and with
+   it header.js, is not included in the embed. -------------------------------- */
+body.is-embed {
+  height: 100vh !important;
+  overflow: hidden;
+}
+
+/* .centered-form contributes `min-height: 100vh` and .preview-wrapper
+   `min-height: calc(100vh - 5rem)` (style.css / utilities.css). Either one
+   makes the wrapper taller than the frame and hands the scroll back to the
+   document, so both are cancelled and the wrapper is told to claim exactly
+   what body's flex column leaves it. */
+body.is-embed .preview-wrapper {
+  align-items: stretch;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Media stage — embed only.
+   The blur MUST stay in CSS. preview.js gates any element whose *inline* style
+   contains "blur" behind the censorship overlay, so JS only ever sets
+   `background-image` on .media-ambient.
+   -------------------------------------------------------------------------- */
+body.is-embed .media-stage {
+  align-items: center;
+  background: var(--surface-ground);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+body.is-embed .media-ambient {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: block;
+  filter: blur(60px) saturate(1.35) brightness(0.82);
+  inset: -60px;
+  pointer-events: none;
+  position: absolute;
+  transform: scale(1.15);
+}
+
+body.is-embed .media-vignette {
+  background: radial-gradient(ellipse at center, transparent 28%, rgba(0, 0, 0, 0.55) 100%);
+  display: block;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* --------------------------------------------------------------------------
+   Wide embed — two columns.
+
+   `.post-card { display: contents }` promotes the card's children to grid
+   items of #page-wrap so the media column can span the full height with no DOM
+   restructure. #comments-section is already a SIBLING of .post-card, so all
+   five rail blocks end up in the same grid. Dissolving the card also dissolves
+   its background / border / radius / padding, so each rail block re-supplies
+   its share; the stage supplies the left half.
+
+   The dialog's own border and 16px radius (feed.css) close the panel off, so
+   nothing in here paints an outer edge — a second radius inside the first
+   would show the page through the corner gap.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1100px) {
+
+  body.is-embed #page-wrap {
+    display: grid;
+    flex: 1 1 auto;
+    /* .preview-content (utilities.css) carries `gap: 1.5rem` for its flex-column
+       life. It survives the switch to grid as a 24px ROW gap and painted a band
+       of page background between every rail block — the rail must read as one
+       continuous panel, so it is zeroed rather than left to leak. */
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr) 452px;
+    /* One explicit row per rail block: author, title, description, interaction,
+       comments. Rows are addressed explicitly rather than auto-placed because
+       .title-wrapper and .desc-wrapper are OPTIONAL in the template —
+       auto-placement would slide the comment list out of the `1fr` row and then
+       the page, not the list, would scroll.
+       Rows 2 and 3 carry `minmax(0, auto)` so they may shrink below min-content
+       under pressure; the height each is actually allowed to claim is capped on
+       the items themselves (see .title-wrapper / .desc-wrapper below). */
+    grid-template-rows: auto auto minmax(0, auto) auto minmax(0, 1fr);
+    max-width: none;
+    min-height: 0;
+    /* .preview-content also carries `overflow-x: hidden`, which makes the used
+       value of overflow-y `auto` — i.e. this grid is silently a scroll container
+       already. Stated outright so the rail can never quietly become a second
+       scroller behind the comment list; the description cap below is what stops
+       anything reaching this edge in the first place. */
+    overflow: hidden;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.is-embed .post-card {
+    display: contents;
+  }
+
+  body.is-embed .media-stage {
+    /* `-1` is the last *explicit* row line, hence the fixed five-row template
+       above: the stage spans every rail row. */
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  /* Lightbox sizing: the STAGE is the media box. #media-container drops its
+     16/9 aspect-ratio and its own background and simply fills the stage; the
+     media element inside already letterboxes itself (`object-fit: contain`,
+     plus the `height/width: 100%` rules in the >=901px block above), so what
+     shows around it is the ambient backdrop rather than a grey bar. Forcing a
+     16/9 container here instead would have to fight `aspect-ratio` + a
+     percentage `max-height`, which clamps the height without re-deriving the
+     width and silently un-squares the frame.
+
+     That reasoning holds only for media that letterboxes ITSELF, which is why
+      this is now the base case and the per-media-type block directly below
+      adjusts the media that paints its own frame.
+
+     `padding: 0` is deliberate and is the whole point of this rule now. This
+     carried `padding: 16px`, which put a uniform 16px inset between the media
+     and the stage — and because every media type in here is fitted to the
+     container by ratio (object-fit: contain, or the computed video width
+     below), that inset cost 32px on the BINDING axis for all of them. Measured
+     at 1440x900 before the change, every type landed exactly 32px short of the
+     stage on whichever axis bound it: video 674 wide in a 706 stage, the album
+     830 tall in an 862 stage, the 9:16 image likewise. The stage already paints
+     the ambient backdrop behind the media and the dialog supplies the outer
+     border and radius, so the inset bought no separation from anything — it
+     only shrank the media. The media now reaches the stage edge on its binding
+     axis with zero gap.
+
+     Stated as `padding: 0` rather than by deleting the declaration so the
+     intent survives: the base `.media-container` has no padding today, but a
+     silent inset reappearing from a future base rule is exactly the failure
+     this is meant to prevent. */
+  body.is-embed .media-stage > #media-container {
+    aspect-ratio: auto;
+    background: transparent;
+    border-radius: 0;
+    box-sizing: border-box;
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    position: relative;
+    width: 100%;
+  }
+
+  /* --------------------------------------------------------------------
+     Per-media-type sizing.
+
+     `<body data-media-type>` (preview.html, rendered from files.py) already
+     carries the discriminator, so these read it rather than introducing a
+     second source of truth.
+
+      The rule above is right for media that letterboxes itself. `<img>` and
+      native album media are replaced elements with an intrinsic ratio and
+      `object-fit: contain`, so a full-stage container only gives them a
+     bigger box to letterbox inside: measured at 1440x900, a 1200x1200 album
+     slide paints 674x674 and a 900x1400 slide 533.6x830 inside the same
+     674x830 viewport, each at its own ratio. Nothing is distorted, and the
+     carousel chrome is positioned against the container, so both are left on
+     the base rule.
+
+      Video, audio, and file previews paint their OWN box and a full-stage container
+     therefore deforms them. Measured at 1440x900 before this block existed:
+     the playerjs frame for a 1280x720 source was 674x830 (ratio 0.812 against
+     the 1.778 the same post gets on the standalone page) with its timeline
+     stranded ~225px below the picture, and the .zip file block was stretched
+     from its natural ~180px to 830px.
+     -------------------------------------------------------------------- */
+
+  /* Audio and file have no ratio to letterbox with — they are a fixed-height
+     control strip and a text block. `align-items` is the entire fix: the
+     container is already a centred flex row and only the initial `stretch`
+     was pulling them to the full stage height. Stated for audio as well as
+     file even though .site-audio-player already sets `align-self: center`,
+     so the raw <audio> fallback (shown when preview.js does not swap in the
+     custom player) is not stretched either. */
+  body.is-embed[data-media-type="audio"] .media-stage > #media-container,
+  body.is-embed[data-media-type="file"] .media-stage > #media-container {
+    align-items: center;
+  }
+
+   /* The PlayerJS host itself must be 16:9. Leaving the host at the full stage
+      height only makes PlayerJS draw its 16:9 controls halfway down a taller
+      invisible box. Compute the width from the available stage height so the
+      complete player frame always fits and stays centred. */
+   body.is-embed[data-media-type="video"] .media-stage > #media-container {
+     align-items: center;
+     container-type: size;
+     justify-content: center;
+   }
+
+   body.is-embed[data-media-type="video"] .media-stage > #media-container > #preview-video.playerjs {
+     aspect-ratio: 16 / 9;
+     height: auto !important;
+     width: min(100%, calc(100cqh * 16 / 9)) !important;
+   }
+
+   /* Album images and native videos can letterbox inside a full-height slide,
+      but PlayerJS is a plain DIV. The generic album rules above force that DIV
+      to height:100%, leaving its internal 16:9 toolbar halfway down the slide.
+      Give only PlayerJS album slides the same complete 16:9 host used by a
+      single-video post. The slide stays full-height so carousel arrows and
+      swipe geometry remain unchanged. */
+   body.is-embed[data-media-type="album"] .media-stage > #media-container {
+     container-type: size;
+   }
+
+   body.is-embed[data-media-type="album"] .alb-slide > .album-media.playerjs {
+     aspect-ratio: 16 / 9;
+     flex: none !important;
+     height: auto !important;
+     width: min(100%, calc(100cqh * 16 / 9)) !important;
+   }
+
+  /* Rail chrome. Rows sit flush (no row-gap) and each block paints the same
+     surface, so the five items read as one continuous panel. The single
+     border-left is the divider against the media column. */
+  body.is-embed #author-block,
+  body.is-embed .title-wrapper,
+  body.is-embed .desc-wrapper,
+  body.is-embed #interaction-panel,
+  body.is-embed #comments-section {
+    background: var(--surface);
+    border-left: 1px solid var(--line);
+    box-sizing: border-box;
+    grid-column: 2;
+    min-width: 0;
+    padding: 0.5rem 1.5rem;
+  }
+
+  body.is-embed #author-block {
+    grid-row: 1;
+    padding-bottom: 0.375rem;
+    padding-top: 1rem;
+  }
+
+  /* Rows 2 and 3 are the two rail rows whose content is UNBOUNDED, and both are
+     `auto`. An `auto` grid row sizes to its item's content contribution, which
+     grid clamps by the item's own max-height and by nothing else — so without a
+     cap either one can grow past the frame, leave the `1fr` comment row at 0px
+     and push the rail out of the dialog. Both failure modes were measured:
+     a 2000-character description gave comments-list clientHeight 0 /
+     scrollHeight 4864 at 1920x1080, and the seeded long-title post gave a
+     10-line title and a 76px comment list.
+
+     They scroll IN PLACE instead: nothing is truncated, and the comment list —
+     the reason the rail exists — keeps a usable share of the height. The caps
+     are in vh (= the IFRAME's height inside the embed) so they scale with the
+     dialog rather than pinning a pixel budget to one screen size. */
+  body.is-embed .title-wrapper,
+  body.is-embed .desc-wrapper {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body.is-embed .title-wrapper {
+    grid-row: 2;
+    max-height: 20vh;
+  }
+
+  body.is-embed .desc-wrapper {
+    grid-row: 3;
+    max-height: 22vh;
+  }
+
+  body.is-embed #interaction-panel {
+    grid-row: 4;
+    padding-bottom: 1rem;
+  }
+
+  /* `body.is-embed .comments-section` (earlier in this file) hard-codes a
+     free-standing card with !important — 1rem radius, its own border, 1.5rem
+     padding and a 1.5rem top margin — which would break the rail into two
+     floating panels inside the dialog. Restated through an ID so specificity,
+     not source order, decides; the !important flags are matched because the
+     rule being overridden carries them. */
+  body.is-embed #comments-section {
+    background: var(--surface) !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    border-left: 1px solid var(--line) !important;
+    display: flex;
+    flex-direction: column;
+    grid-row: 5;
+    margin-top: 0 !important;
+    /* Without min-height: 0 a grid/flex child refuses to shrink below its
+       content size and the whole rail scrolls instead of the list. */
+    min-height: 0;
+    /* No bottom padding: the composer is the last child and docks flush to the
+       rail's bottom edge. Its own padding keeps the text off the edge. */
+    padding: 1.25rem 1.5rem 0 !important;
+  }
+
+  body.is-embed #comments-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Composer at the BOTTOM of the rail, list above it — the DOM order is
+     header -> composer -> list, so this is `order`, not a move. The list is
+     the only `flex: 1` child, so it swallows the space the composer used to
+     occupy at the top.
+
+     `.comment-login-prompt` is the anonymous branch of the same slot
+     (preview.html renders one or the other). It needs the same order or it
+     defaults to 0 and jumps above the header. */
+  body.is-embed .comments-header { order: 1; }
+  body.is-embed #comments-list { order: 2; }
+  body.is-embed #comment-form,
+  body.is-embed .comment-login-prompt { order: 3; }
+
+  /* The composer docks to the bottom edge. Its `margin-bottom: 1.5rem` made
+     sense while it sat at the top of the rail; down here it is 24px of dead
+     space stacked on the section's own 24px padding. The opaque background is
+     load-bearing, not decoration: the list scrolls *behind* this bar, and
+     without a fill the last comment is sliced mid-line by a transparent edge. */
+  body.is-embed #comment-form,
+  body.is-embed .comment-login-prompt {
+    background: var(--surface);
+    margin-bottom: 0;
+    padding-bottom: 0.625rem;
+    padding-top: 0.75rem;
+  }
+
+  /* Anonymous posts render no #comments-section, so the interaction panel
+     becomes the last rail block and has to fill the remaining rows itself. */
+  body.is-embed #page-wrap:not(:has(#comments-section)) #interaction-panel {
+    align-content: flex-start;
+    align-items: flex-start;
+    grid-row: 4 / -1;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Narrow embed — the stage collapses back to a plain wrapper and the whole
+   column scrolls inside the dialog. Ambient blur behind a full-width card
+   reads as noise rather than depth, so it stays off here.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1099px) {
+
+  /* #page-wrap is the single scroller for this branch, NOT .preview-wrapper.
+     The wrapper is `display: flex; align-items: stretch`, so #page-wrap is a
+     stretched flex item: it takes the wrapper's exact height and its content
+     overflows it. Putting the scrollport on the wrapper made that overflow the
+     wrapper's problem, and a stretched item whose own overflow is `visible`
+     reported inconsistent scrollHeights (measured 766/2739 at one size and
+     766/766 — i.e. silently unreachable content — at the next). Giving the
+     stretched item a definite height AND its own `overflow-y: auto` makes it a
+     scroll container in its own right, which is unambiguous.
+     `overscroll-behavior: contain` stops a flick at the end of the post from
+     chaining out to the host feed behind the dialog. */
+  body.is-embed .preview-wrapper {
+    overflow: hidden;
+  }
+
+  body.is-embed #page-wrap {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 1rem !important;
+    padding-top: 1rem !important;
+  }
+
+  body.is-embed .media-stage {
+    background: transparent;
+    display: block;
+    overflow: visible;
+  }
+
+  /* The two decorative layers are OFF in this branch, and this rule is what
+     actually turns them off — the paragraph above only ever stated the intent.
+
+     They are enabled unconditionally by `body.is-embed .media-ambient` /
+     `.media-vignette` further up, and the global
+     `.media-ambient, .media-vignette { display: none }` that keeps them out of
+     the standalone page cannot reach here: `body.is-embed` beats a bare class
+     on specificity. The wide branch was the only place they were ever contained
+     — by `overflow: hidden` on the stage — and this branch replaces that with
+     `overflow: visible` two rules up, so they escaped.
+
+     Measured at 900x800 before this rule: .media-ambient's own box was
+     947.6x593.4 at (-80.8, 121.2) against a 704x396 #media-container at
+     (41, 219.9) — 121.8px outside the container on every side (`inset: -60px`
+     plus `transform: scale(1.15)`), and blur(60px) feathers that roughly 3
+     sigma further, so the amber wash reached the modal's own edges: the author
+     row, the title, the description and the interaction panel were all painted
+     over. `saturate(1.35)` on a colourful photo is the "glow".
+
+     `display: none`, not `visibility` or `opacity`: the layers must leave the
+     box tree entirely so nothing downstream can measure or paint them. The
+     ambient's `background-image` is still set by preview.js applyAmbient() — a
+     display:none element costs nothing, and the wide branch reads the same
+     inline value, so there is no second source of truth to keep in sync. */
+  body.is-embed .media-ambient,
+  body.is-embed .media-vignette {
+    display: none;
+  }
+
+  /* The height budget is spent as a WIDTH cap so the 16/9 box shrinks whole:
+     capping the stage alone would clip a taller container into the interaction
+     panel below it, and capping the container's height alone would squash the
+     aspect ratio. 52vh is 52% of the IFRAME height here, so the media never
+     takes more than about half the dialog and the rest of the post is visible
+     without scrolling. */
+  body.is-embed .media-stage > #media-container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: min(100%, calc(52vh * 16 / 9));
+  }
+
+  /* --------------------------------------------------------------------
+     No panel behind the post.
+
+     The dialog (feed.css) already paints a surface, a border and a 16px
+     radius around this document. .post-card painted a SECOND one inside it
+     — `#262626` fill, `1px solid #333`, `1rem` radius (preview.css:2540) —
+     and #comments-section a THIRD, free-standing one below it
+     (preview.css:3948, all `!important`). Three nested panels on one
+     surface, so the media and the comments each sat on their own slab.
+
+     Only the fill, the edge and the corner go. The card stays a flex
+     column and keeps its `gap` and its HORIZONTAL padding, so the text
+     column is unmoved: 16px from #page-wrap plus 24px here = the same 40px
+     inset off the dialog edge it had before.
+
+     `padding-bottom: 0` is the one vertical change, and it belongs to this
+     rule rather than to the spacing block below: with no fill there is
+     nothing for a bottom inset to inset FROM, so those 24px were pure dead
+     air between the interaction panel and the comments.
+     -------------------------------------------------------------------- */
+  body.is-embed .post-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding-bottom: 0;
+  }
+
+  /* Comments: same treatment, and the divider that replaces the panel.
+
+     Every flag here is matched to one it overrides — `body.is-embed
+     .comments-section` (preview.css:3948) sets background / border /
+     radius / padding / margin-top with `!important`, so importance, not
+     specificity, is what decides. The ID keeps this winning on both counts.
+
+     `border-top` is the separation the owner allowed: a --line hairline is
+     enough to stop the comment list running into the interaction panel,
+     and it costs 1px where the panel cost 24px of padding plus its own
+     edge. It is the same divider the wide rail uses between rail blocks.
+
+     The 1.5rem is spent as MARGIN, not padding, so the divider is drawn on
+     the content column rather than across the whole scroller: a border sits
+     on the border box, so with the inset as padding the rule overhung the
+     media and the text by 24px on each side. As margin it starts and ends
+     exactly where .post-card's own 1.5rem padding puts the text and the
+     media edge above it, and the comments themselves do not move — 16px
+     from #page-wrap plus 24px here is the same 40px inset either way.
+
+     Spacing around the divider is symmetric and taken from the scale this
+     file already uses: 1.25rem above (the #page-wrap gap below) and
+     1.25rem below (this padding-top) — the same 1.25rem the wide branch
+     puts above its comments block. Measured at 900x800, the whole
+     interaction-panel-bottom -> comments-header-top run goes 98px -> 41px,
+     and #media-container-bottom -> comments-header-top 150px -> 93px. Not
+     collapsed: the header still opens a section rather than continuing the
+     post. */
+  body.is-embed #comments-section {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    display: flex;
+    flex-direction: column;
+    margin: 0 1.5rem !important;
+    padding: 1.25rem 0 0 !important;
+    /* `.comments-section` (preview.css:1770) is `width: 100%` + `box-sizing:
+       border-box`. A percentage width resolves against the containing block
+       and takes no account of margins, so the margins above moved the box
+       right without narrowing it and the divider hung 48px off the right
+       edge — measured 40..794 against a 40..746 interaction panel. `auto`
+       hands sizing back to the flex line, which does subtract them: the box
+       becomes 40..746, flush with the content column on both sides. */
+    width: auto;
+  }
+
+  /* .preview-content's 1.5rem row gap, and #page-wrap has exactly two
+     children here (.post-card and #comments-section), so this single
+     declaration IS the space above the divider — nothing else uses it. */
+  body.is-embed #page-wrap {
+    gap: 1.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Post navigation plates and the modal close button used to live here, pinned
+   with `position: fixed` inside the embed. They now live in the HOST document
+   (feed.css, scoped to #post-preview-modal) and are gone from this file.
+
+   Why they could never work from here: they belong to the modal chrome, which
+   surrounds the dialog rather than living inside it. Only the host knows where
+   the visible band is; this document is sized by the host and has no knowledge
+   of the viewport around it.
+   -------------------------------------------------------------------------- */
+
+body.is-embed .desc-wrapper[data-scrollable="true"] {
+  scrollbar-color: var(--brand) #181818;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+body.is-embed .desc-wrapper[data-scrollable="true"]::-webkit-scrollbar {
+  width: 0.625rem;
+}
+
+body.is-embed .desc-wrapper[data-scrollable="true"]::-webkit-scrollbar-track {
+  background: #181818;
+}
+
+body.is-embed .desc-wrapper[data-scrollable="true"]::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  border: 2px solid #181818;
+  border-radius: 999px;
+}
+
+body.is-embed .desc-wrapper:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+@media (min-width: 1100px) {
+  body.is-embed #page-wrap {
+    grid-template-columns: minmax(0, 1fr) 32.5rem;
+    grid-template-rows: auto auto minmax(0, auto) auto minmax(min(15rem, 32vh), 1fr);
+  }
+
+  body.is-embed .title-wrapper {
+    max-height: 16vh;
+  }
+
+  body.is-embed .desc-wrapper {
+    max-height: 18vh;
+  }
+
+  body.is-embed #interaction-panel {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  body.is-embed #interaction-panel .interaction-actions,
+  body.is-embed #interaction-panel .views-group {
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  /* Keep the composer compact until the user starts writing. The avatar and
+     input remain visible; focusing either keeps the actions open for emoji
+     selection and submission. */
+  body.is-embed #comment-form .comment-form-actions {
+    display: none;
+  }
+
+  body.is-embed #comment-form:not(:focus-within) {
+    align-items: center;
+  }
+
+  body.is-embed #comment-form:focus-within .comment-form-actions {
+    display: flex;
+  }
+}
+
+@media (max-width: 1099px) {
+  body.is-embed .desc-wrapper {
+    max-height: min(16rem, 30vh);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ==========================================================================
+   Report (complaint) modal — restored to preview.css. The post page loads
+   only preview.css (style/utilities/head/preview, like eblo.id), and the
+   modal styles had ended up in index.css, which the post page never loads.
+   ========================================================================== */
+
+.modal-overlay {
+  align-items: center;
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  background: rgba(0, 0, 0, 0);
+  display: none;
+  height: 100%;
+  justify-content: center;
+  left: 0;
+  position: fixed;
+  top: 0;
+  transition: background 220ms ease, -webkit-backdrop-filter 220ms ease, backdrop-filter 220ms ease;
+  width: 100%;
+  z-index: 99999;
+}
+
+.modal-overlay.active {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: var(--overlay, rgba(0, 0, 0, 0.75));
+  display: flex;
+}
+
+.complaint-modal {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0 auto;
+  background: var(--surface) !important;
+  border: var(--modal-border, rgba(255, 255, 255, 0.12)) !important;
+  border-radius: var(--radius-lg) !important;
+  max-width: 520px !important;
+  min-width: 320px !important;
+  width: calc(100% - 32px) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  animation: modalFadeIn 0.3s ease;
+}
+
+.report-form-state {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+}
+
+.report-modal-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.report-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  padding: 0;
+}
+
+.report-modal-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.report-modal-close svg {
+  display: block;
+}
+
+.report-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  width: 100%;
+}
+
+.report-notice {
+  position: relative;
+  padding: 24px 32px 8px 50px;
+  box-sizing: border-box;
+}
+
+.report-notice-line {
+  position: absolute;
+  left: 32px;
+  top: 24px;
+  width: 2px;
+  bottom: 12px;
+  background: var(--brand, #789d2a);
+}
+
+.report-notice-text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.report-section-title {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin: 20px 32px 12px;
+}
+
+.report-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 32px;
+}
+
+.report-option-item {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.report-option-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.report-option-item.active {
+  background: rgba(120, 157, 42, 0.12);
+  border-color: rgba(120, 157, 42, 0.4);
+}
+
+.report-radio {
+  align-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  display: flex;
+  flex-shrink: 0;
+  height: 20px;
+  justify-content: center;
+  transition: border-color 0.15s ease;
+  width: 20px;
+}
+
+.report-option-item.active .report-radio {
+  border-color: var(--brand, #789d2a);
+}
+
+.report-radio-inner {
+  background: transparent;
+  border-radius: 50%;
+  height: 10px;
+  transition: background 0.15s ease;
+  width: 10px;
+}
+
+.report-option-item.active .report-radio-inner {
+  background: var(--brand, #789d2a);
+}
+
+.report-option-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.report-option-item.active .report-option-label {
+  color: #fff;
+}
+
+.report-other-input-container {
+  box-sizing: border-box;
+  padding: 14px 32px 0;
+}
+
+#report-reason {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 12px 14px;
+  resize: vertical;
+  width: 100%;
+}
+
+#report-reason:focus {
+  border-color: var(--brand, #789d2a);
+  outline: none;
+}
+
+.report-footer {
+  padding: 20px 32px 24px;
+}
+
+.report-submit-btn {
+  width: 100%;
+  height: 56px;
+  border-radius: 10px;
+  border: none;
+  background: var(--brand, #789d2a);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.report-submit-btn:hover {
+  filter: brightness(1.1);
+}
+
+.report-success-state {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 32px 40px;
+  text-align: center;
+}
+
+.success-icon-container {
+  margin-bottom: 20px;
+}
+
+.success-icon-box {
+  align-items: center;
+  background: rgba(120, 157, 42, 0.15);
+  border-radius: 50%;
+  color: var(--brand, #789d2a);
+  display: flex;
+  height: 72px;
+  justify-content: center;
+  margin: 0 auto;
+  width: 72px;
+}
+
+.success-icon-box svg {
+  display: block;
+  height: 32px;
+  width: 32px;
+}
+
+.success-text-box {
+  margin-bottom: 24px;
+}
+
+.success-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.success-sub {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 360px;
+}
+
+.success-footer {
+  width: 100%;
+}
+
+.success-button {
+  background: var(--brand, #789d2a);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 16px 0;
+  text-transform: uppercase;
+  transition: filter 0.2s ease;
+  width: 100%;
+}
+
+.success-button:hover {
+  filter: brightness(1.1);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Twitch role badge next to author names (post page + comments) */
+.user-badge-icon {
+  height: 1.1rem;
+  vertical-align: -0.2em;
+  width: auto;
+}
+
+.badge-name-wrap {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.375rem;
+  vertical-align: baseline;
+}
+
+.preview-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.side-stats {
+  align-items: center;
+  background: #181818;
+  border-radius: 0.5rem;
+  border: 1px solid #333;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.625rem 0.75rem;
+}
+
+.side-stats .views-group {
+  margin-left: auto;
+}
+
+@media (min-width: 1025px) {
+  body:not(.embed-mode) .preview-layout {
+    align-items: start;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+  }
+
+  body:not(.embed-mode) .preview-layout .post-card {
+    max-width: none;
+  }
+}
+
