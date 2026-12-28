@@ -1,44 +1,43 @@
 # supa-eblo
 
-Небольшая медиа-доска: публикации изображений, видео, аудио и альбомов, комментарии,
-лайки, профили, жалобы и админ-панель с модерацией.
+a small media board: posts with images, video, audio and albums, comments,
+likes, profiles, reports and an admin moderation panel.
 
-## Стек
+## stack
 
-- Node.js 20+, Express 5
-- SQLite (`better-sqlite3`), WAL
-- Multer для загрузки файлов
-- `ffmpeg`/`ffprobe` для превью и метаданных медиа
-- `zip` для скачивания альбомов
+- node.js 20+, express 5
+- sqlite (`better-sqlite3`), wal
+- multer for file uploads
+- `ffmpeg`/`ffprobe` for media previews and metadata
+- `zip` for album downloads
 
-## Запуск
+## running
 
 ```bash
 npm ci
-cp .env.example .env    # заполнить значения
+cp .env.example .env    # fill in the values
 npm start
 ```
 
-Сервер слушает `HOST:PORT` (по умолчанию `127.0.0.1:3007`). Каталог `DATA_DIR`
-создаётся автоматически и содержит `data.sqlite`, `uploads/`, `profiles/`, `tmp/`.
-Статика и шаблоны лежат в `public/`, `pages.js` и `server.js`.
+the server listens on `HOST:PORT` (default `127.0.0.1:3007`). the `DATA_DIR` directory
+is created automatically and contains `data.sqlite`, `uploads/`, `profiles/` and `tmp/`.
+static assets and templates live in `public/`, `pages.js` and `server.js`.
 
-Все переменные окружения перечислены в `.env.example`:
+all environment variables are listed in `.env.example`:
 
-- `ORIGIN` — публичный origin сайта (canonical-ссылки, редиректы).
-- `DATA_DIR` — каталог данных (не коммитить).
-- `ADMIN_PASSWORD` или `ADMIN_PASSWORD_HASH` — пароль администратора;
-  `ADMIN_SESSION_TOKEN` при желании задаётся отдельно, иначе выводится из пароля.
-- `MOD_BADGE_ICON`, `FFMPEG_BIN`, `FFPROBE_BIN`, `ZIP_BIN` — дополнительные настройки.
+- `ORIGIN` — public origin of the site (canonical links, redirects).
+- `DATA_DIR` — data directory (do not commit).
+- `ADMIN_PASSWORD` or `ADMIN_PASSWORD_HASH` — administrator password;
+  `ADMIN_SESSION_TOKEN` can be set separately if desired, otherwise it is derived from the password.
+- `MOD_BADGE_ICON`, `FFMPEG_BIN`, `FFPROBE_BIN`, `ZIP_BIN` — additional settings.
 
-## Админ-панель
+## admin panel
 
-`/admin` — вход по паролю администратора, управление пользователями, ролями, банами,
-жалобами и заявками на видеоролики. Обычные модераторы входят по своей учётной записи.
-Без заданного пароля админ-панель отвечает `503`.
+`/admin` — administrator password login, user/role/ban management, reports and video requests.
+regular moderators sign in with their own accounts. if no password is set, the admin panel responds with `503`.
 
-## Безопасность
+## security
 
-`.env`, `data/`, загруженные файлы, база и профили в репозиторий не входят.
-Публичные внешние адреса (7TV, YouTube, noembed) используются только для эмодзи и
-метаданных видео; при желании их можно заменить в исходниках.
+`.env`, `data/`, uploaded files, the database and profiles are not included in the repository.
+public external endpoints (7tv, youtube, noembed) are used only for emoji and video metadata;
+you can replace them in the sources if desired.
